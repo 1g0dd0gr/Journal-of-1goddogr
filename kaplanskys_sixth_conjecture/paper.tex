@@ -1,0 +1,1777 @@
+\documentclass[11pt]{amsart}
+
+\usepackage{amsmath, amssymb, amsthm}
+
+\usepackage[hypertexnames=false,hidelinks,
+  pdftitle={Kaplansky's sixth conjecture},
+  pdfauthor={1goddogr (Human)},
+  pdfkeywords={semisimple Hopf algebra, Kaplansky's sixth conjecture}]{hyperref}
+
+
+
+\numberwithin{equation}{section}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem*{theorem*}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem*{proposition*}{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+
+
+\newcommand{\sw}[2]{{#1}_{(#2)}}
+
+\newcommand{\Coker}{\operatorname{Coker}}
+\newcommand{\Ker}{\operatorname{Ker}}
+\newcommand{\Image}{\operatorname{Im}}
+\newcommand{\M}{\mathfrak{M}}
+
+\newcommand{\Hom}{\mathrm{Hom}}
+\newcommand{\End}{\mathrm{End}}
+\newcommand{\Rep}{\mathrm{Rep}}
+
+\newcommand{\id}{\mathrm{id}}
+
+\newcommand{\ev}{\mathrm{ev}}
+\newcommand{\coev}{\mathrm{coev}}
+
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\ptr}{\operatorname{ptr}}
+
+
+
+
+\title{Kaplansky's sixth conjecture}
+\author[\NoCaseChange{1goddogr}]{\NoCaseChange{1goddogr \textit{(Human)}}}
+\dedicatory{in collaboration with \textup{Hoshigumo-chan} (OpenAI dot)}
+
+
+\date{December 12, 2026}
+\thanks{Contact (Twitter): \href{https://x.com/1goddogr}{@1goddogr}.}
+
+
+\email{1g0dd0gr@gmail.com}
+
+\subjclass[2020]{Primary 16T05; Secondary 18M20}
+\keywords{semisimple Hopf algebra, Kaplansky's sixth conjecture}
+
+
+
+
+
+
+
+
+
+
+
+\begin{document}
+
+\emergencystretch=2em
+\lefthyphenmin=2\relax
+\righthyphenmin=3\relax
+
+\begin{abstract}
+We prove Kaplansky's sixth conjecture, which states that for a finite-dimensional semisimple Hopf algebra $H$ over an algebraically closed field of characteristic zero
+and every simple $H$-module $V$, \mbox{$\dim V$ divides $\dim H$}.
+\end{abstract}
+
+
+
+\maketitle
+
+\section{Introduction}
+
+For a finite group $G$, the degree of each irreducible complex representation of $G$ divides $|G|$.
+Kaplansky's sixth conjecture asks whether the same divisibility holds for finite-dimensional semisimple Hopf algebras~\cite{kaplansky-bialgebras}.
+Etingof, Nikshych and Ostrik proved the strong Frobenius property for weakly group-theoretical fusion categories~\cite{eno-wgt}.
+In particular, the conjecture holds when $\Rep(H)$ is weakly group-theoretical,
+where $\Rep(H)$ denotes the category of finite-dimensional left $H$-modules.
+Meir proved that the conjecture also holds if all basic invariants of $H$ are algebraic integers~\cite{meir-git}.
+
+In this paper, we prove the following theorem.
+\begin{theorem*}[$=$ Theorem~\ref{thm:kaplansky-six}]
+Let $H$ be a finite-dimensional semisimple Hopf algebra over an algebraically closed field $\Bbbk$ of characteristic zero.
+For every simple left $H$-module $V$, we have
+\[\dim_{\Bbbk} V \mid \dim_{\Bbbk} H.\]
+\end{theorem*}
+To prove this theorem, we first show that the eigenvalues of the braid group actions in the Drinfeld center $Z(\Rep(H))$ are algebraic units.
+We then use this result to construct norms on morphism spaces in $\Rep(H)$.
+
+
+\subsection*{Organization of the paper}
+The paper is organized as follows.
+In Section~\ref{sec:ground-field}, we reduce the problem to the case where the ground field is $\overline{\mathbb{Q}}$.
+In Sections~\ref{sec:sphere-rigidity} and~\ref{sec:sphere-periods},
+we prove a rigidity theorem for colored spheres (Theorem~\ref{thm:sphere-rigidity}).
+As an application, we show that the braid eigenvalues in $Z(\Rep(H))$ are algebraic units (Proposition~\ref{thm:sphere-units}).
+In Sections~\ref{sec:trace-center} and~\ref{sec:all-maps}, we construct norms on morphism spaces at each finite place.
+In the final Section~\ref{sec:trace-final}, we prove Theorem~\ref{thm:kaplansky-six}.
+For each simple $H$-module $J$, we construct an operator with bounded powers
+which acts on the $J\boxtimes J$ multiplicity space by $\dim H/\dim J$ times the flip.
+
+
+
+\section{Reduction of the ground field}\label{sec:ground-field}
+We first reduce the proof of Theorem~\ref{thm:kaplansky-six} to the case
+where the ground field is the algebraic closure of the rational number field.
+\begin{lemma}\label{lem:reduce-field}
+To prove Theorem~\ref{thm:kaplansky-six}, it suffices to prove it over $\overline{\mathbb{Q}}$.
+Here we use a fixed embedding $\overline{\mathbb{Q}} \hookrightarrow \mathbb{C}$ when necessary.
+\end{lemma}
+\begin{proof}
+Let $H$ be as in Theorem~\ref{thm:kaplansky-six}.
+Since $\Bbbk$ is algebraically closed, $H$ is isomorphic as an algebra to $\prod_{i=1}^s\operatorname{Mat}_{d_i}(\Bbbk)$,
+where the $d_i$ are the dimensions of the simple $H$-modules.
+Let $A := \prod_i\operatorname{Mat}_{d_i}(\mathbb{Q})$ and let the matrix units be the chosen basis of $A$.
+The conditions on a comultiplication, a counit and an antipode
+which make $A$ a Hopf algebra are polynomial equations over $\mathbb{Q}$ in the coefficients of these three maps.
+These equations are given by the bialgebra axioms and the two antipode identities.
+Since the Hopf algebra structure on $H$ gives a solution over $\Bbbk$,
+the ideal generated by these equations over $\overline{\mathbb{Q}}$ is proper.
+Thus, by the Nullstellensatz, there exists a solution over $\overline{\mathbb{Q}}$.
+Since we fixed the multiplication of $A$,
+the resulting Hopf algebra has the same dimension and the same simple module dimensions $d_i$ as $H$.
+These dimensions do not change under extension of scalars to $\mathbb{C}$.
+This proves the assertion.
+\end{proof}
+
+
+
+
+\section{Rigidity on colored spheres}\label{sec:sphere-rigidity}
+
+
+\subsection{Conventions and statements}
+Throughout this section and Section~\ref{sec:sphere-periods}, let $H$ be a finite-dimensional semisimple Hopf algebra over $\Bbbk=\overline{\mathbb{Q}}$.
+We fix an embedding $\Bbbk \hookrightarrow \mathbb{C}$ and put $N := \dim H$.
+For the topological arguments we extend scalars to $\mathbb{C}$ (see Lemma~\ref{lem:reduce-field} for the reduction to algebraic data).
+We put
+\[M := Z(\Rep(H)),\qquad K := M \boxtimes M^{\mathrm{rev}}.\]
+Here $M^{\mathrm{rev}}$ is the category $M$ with the same tensor product,
+the braiding $c^{\mathrm{rev}}_{X,Y} = c_{Y,X}^{-1}$ and the inverse twist.
+We use the canonical spherical structures and the anomaly-free Reshetikhin--Turaev (RT) theories.
+For a spherical fusion category $\mathcal{A}$ as above, we write $\dim\mathcal{A} = \sum_X d_X^2$,
+where $X$ runs through the simple objects of $\mathcal{A}$ up to isomorphism and $d_X$ denotes the categorical dimension of $X$.
+Thus, we have $\sqrt{\dim M} = N$ and $\sqrt{\dim K} = N^2$.
+As a tensor category, $K = \Rep(J)$ for the semisimple involutive Hopf algebra $J = D(H)\otimes D(H)$,
+where $D(H)$ denotes the Drinfeld double of $H$.
+In particular, the pivotal traces are the ordinary traces of linear maps.
+We denote by $\mathbf{1}$ the unit object.
+
+For the involutivity and cosemisimplicity of semisimple Hopf algebras in characteristic zero,
+we use the results of Larson and Radford~\cite{lr-semisimple,lr-cosemisimple} (see also~\cite{etingof-gelaki-lifting}).
+For the modularity and the dimension of the center, see~\cite[Theorem~10.3 and the following dimension formula]{turaev-virelizier}.
+Our RT convention is the ribbon-graph cobordism functor with parametrized marked surfaces;
+see Carqueville et al.~\cite[Section~3.1.1, ``Bordisms with ribbon graphs'']{carqueville-rt} and Turaev~\cite[Chapter~IV]{turaev-quantum}.
+No positive-definite Hermitian metric on the modular functor is assumed.
+
+Let $(X_i)_{i\in I}$ be a complete set of representatives of the isomorphism classes of simple objects of $M$.
+Put
+\[Q_i := X_i \boxtimes X_i^*,\quad Q := \bigoplus_i Q_i,\quad \delta = d_Q = \dim(M) = \sqrt{\dim K}.\]
+The $Q_i$ are pairwise nonisomorphic simple objects with trivial twist.
+Let $r$ be a positive integer divisible by the orders of all twists in $M$,
+which are finite by Vafa's theorem~\cite[Theorem~5.1]{etingof-vafa}.
+We denote by $\mathbb{N}_0$ the set of non-negative integers.
+For $\alpha \in \mathbb{N}_0^I$ with $n=\sum_i\alpha_i \geq 3$,
+let $\Gamma_\alpha$ be the framed mapping class group of the sphere with $\alpha_i$ markings of color $X_i$,
+allowing permutations only within each color.
+Let $\Gamma_\alpha[r]$ be the quotient by the normal subgroup generated by the $r$-th powers of all Dehn twists and marking rotations.
+A marking rotation turns the nonzero tangent vector at the marking once.
+We choose a disk containing the markings and an order $i_1,\ldots,i_n$ of their colors.
+The spaces of conformal blocks for the sphere in these coordinates are
+\[V_\alpha := \Hom_M(\mathbf{1},X_{i_1}\cdots X_{i_n}), \qquad W_\alpha := \Hom_K(\mathbf{1},Q_{i_1}\cdots Q_{i_n}).\]
+Here and below, we denote the tensor product of objects by juxtaposition.
+By cutting along a simple closed curve, we see that the Dehn twist about it acts as a direct sum of twists on simple objects.
+Thus, both representations factor through $\Gamma_\alpha[r]$.
+
+We prove the following theorem in Section~\ref{sec:sphere-periods}.
+\begin{theorem*}[$=$ Theorem~\ref{thm:sphere-rigidity}]
+There exists a constant $c$ depending only on $M$ such that
+\begin{equation}\label{eq:sphere-vanishing}
+H^1(\Gamma_\alpha[r],W_\alpha^*) = 0 \qquad(\alpha_i \geq c\text{ for all }i).
+\end{equation}
+\end{theorem*}
+As an application of this theorem, we prove the following proposition.
+\begin{proposition*}[$=$ Proposition~\ref{thm:sphere-units}]
+Let $\alpha \in \mathbb{N}_0^I$ with $\sum_i\alpha_i \geq 3$.
+Then all eigenvalues of the action of each element of $\Gamma_\alpha$ on $V_\alpha$ are algebraic units.
+\end{proposition*}
+
+To prove Theorem~\ref{thm:sphere-rigidity},
+we express the periods of a class on four-point strata in terms of a linear functional which vanishes on Hochschild boundaries.
+In this section, we prove a surjectivity result for Hochschild homology.
+In Section~\ref{sec:sphere-periods}, we construct the corresponding cocycle.
+
+
+We identify $W_\alpha$ with $\End(V_\alpha)$ endowed with the conjugation action.
+Note that the latter is self-dual by the trace pairing.
+To see this, let $Y_j := X_{i_j}$.
+On a disk, rigid duality identifies $\Hom(Y_1\cdots Y_n,\mathbf{1})$ with $\Hom(\mathbf{1},Y_n^*\cdots Y_1^*)$.
+Transposing an inverse crossing reverses the strand order and gives the crossing of the dual labels in $M^{\mathrm{rev}}$.
+The positive half-twist on all $n$ strands in $M^{\mathrm{rev}}$ restores the original order: it conjugates generator $i$ to $n-i$ in the colored braid groupoid.
+Marking rotations are inverted as well.
+Disk braids and frame rotations map onto the sphere group, since a disjoint auxiliary disk can be fixed by isotopy.
+This gives the RT orientation-duality identification.
+
+We orient each seam and give its two sides dual labels.
+By coherence, we omit the associativity isomorphisms and often write $XY$ for $X\otimes Y$.
+We denote by $\coev_x \colon \mathbf{1} \to x x^*$ and $\ev_x \colon x^*x \to \mathbf{1}$ the coevaluation and the evaluation,
+respectively, and use their pivotal variants.
+For a simple label $x$, put $V_0(x,x^*) := \Hom(\mathbf{1},xx^*)$.
+In the geometric factorization convention with the extra dual annulus line $V_0(x,x^*)^\vee$,
+we use the functional $V_0(x,x^*) \to \mathbb{C};\; \coev_x \mapsto 1$,
+where $\coev_x$ is the oriented straight ribbon bent at one end.
+When we reverse the orientation of the seam, we also transport this line.
+This applies also to self-dual labels.
+See Godfard~\cite[Definition~2.8 and Remark~2.9]{godfard-semisimplicity}.
+For the four-point periods we use the same \emph{uncut} block of all marked points in each smoothing chart,
+so no trivalent sewing coefficient is needed.
+
+
+
+\subsection{Finiteness over the invariant ring}
+We denote by ${}_J\M$ the category of all left $J$-modules, not necessarily finite-dimensional.
+We identify $\operatorname{Ind}(K)$ with ${}_J\M$.
+Note that every element of a left $J$-module is contained in a finite-dimensional submodule.
+For $U\in {}_J\M$, put
+\[U^J := \{u\in U \mid h u = \varepsilon(h)u\text{ for all }h\in J\} \cong \Hom_K(\mathbf{1},U).\]
+Here we use the same notation for Hom spaces in the ind-category.
+We call the map $U \to U^J;\; u\mapsto \Lambda u$ the \emph{Haar projection},
+where $\Lambda$ is the integral of $J$ such that $\varepsilon(\Lambda) = 1$.
+Since $J$ is semisimple, taking invariants is exact.
+
+Let $B$ be an algebra object in ${}_J\M$ with multiplication $\mu$.
+We say that $B$ is \emph{commutative} if $\mu\circ c_{B,B} = \mu$.
+In this case, $R := B^J$ is contained in the center of $B$ by the naturality of the braiding.
+Note that a grading does not introduce any sign.
+By a module map over an algebra object, we mean a module map which is also $J$-linear.
+
+We first prove the following lemma.
+\begin{lemma}\label{lem:sphere-free-bound}
+Let $B\neq 0$ be a commutative algebra object in $\operatorname{Ind}(K)$ and let $X\in K$.
+If there exists a monomorphism $B^{\oplus n} \to XB$ of right $B$-modules, then $n \leq d_X$.
+\end{lemma}
+\begin{proof}
+We may assume that $n>0$.
+Let $\mu$ denote the multiplication of $B$.
+For $X,Y\in K$, the tensor product isomorphism for the free modules $F_B(X) := X B$ is given by moving $B$ past $Y$ by $c_{B,Y}$ and multiplying the two copies of $B$.
+Here we regard a right $B$-module as a left $B$-module by composing its right action with $c_{B,-}$.
+Tensoring over $B$ with $F_B(X)$ on either side is exact on the underlying objects.
+On the left it is given by $X\otimes -$, and on the right we use the isomorphism $B X\overset{c_{B,X}}{\longrightarrow} X B$ of left $B$-modules.
+Thus, the $m$-fold tensor power of the monomorphism over $B$ is monic, since every source and target factor is free.
+
+Let $u_i\colon \mathbf{1} \to X B$ be the restrictions of the given map to the units of the summands.
+We show that the negative braid $F_B(c_{X,X}^{-1})$ interchanges the factors in a product of two of the $u_i$.
+For $u \colon \mathbf{1} \to Y B$, we have
+\[(c_{Y,X}^{-1}\otimes \id_B)\circ (\id_X \otimes u) = (\id_Y \otimes c_{B,X})\circ (u\otimes \id_X)\]
+by the hexagon and naturality.
+For $v \colon \mathbf{1} \to XB$, the product $v\star u$ in $XYB$ is $(\id_{XY}\otimes \mu)\circ (\id_X\otimes u\otimes \id_B)\circ v$,
+by naturality of $c_{B,YB}$ at $u$ and $\mu\circ c_{B,B} = \mu$.
+Thus, the displayed identity gives $(c_{Y,X}^{-1}\otimes \id_B)\circ (v\star u) = u\star v$.
+
+Therefore, the algebra of braid operators on $X^{\otimes m}$ maps onto the image of $\mathbb{C}[\mathfrak{S}_m]$ acting by place permutations on $(\mathbb{C}^n)^{\otimes m}$.
+Indeed, any relation among the braid operators restricts to a relation on the submodule $B^{\oplus (n^m)}$.
+The former algebra has dimension at most $d_X^{2m}$.
+By counting the orbits on pairs of words, we see that the commutant of the latter has dimension $\binom{m+n^2-1}{n^2-1}$.
+Thus, by the semisimplicity of the permutation representation and the Cauchy--Schwarz inequality,
+the dimension of the latter algebra is at least $n^{2m}/\binom{m+n^2-1}{n^2-1}$.
+Taking the $2m$-th roots and letting $m$ tend to infinity, we obtain the assertion.
+\end{proof}
+
+
+We need the following fact about $J$-module algebras.
+\begin{lemma}\label{lem:sphere-idempotent}
+Let $J$ be as above.
+\begin{enumerate}
+    \item The Jacobson radical of a finite-dimensional unital $J$-module algebra is $J$-stable.
+    \item If a nonzero $A\in K$ has an associative multiplication $A\otimes A \to A$ in $K$ which is surjective, then $A^J\neq 0$.
+    Here we do not assume that $A$ is unital.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Let $C$ be a finite-dimensional unital $J$-module algebra with action $\rho$, and let $L_a$ denote left multiplication by $a$.
+We use the Sweedler notation $\Delta(h) = \sw{h}{1}\otimes \sw{h}{2}$ for $h\in J$.
+The regular trace $\lambda\colon C \to \mathbb{C};\; a\mapsto \Tr(L_a)$ is invariant, since
+\[L_{h\cdot a} = \rho(\sw{h}{1})\circ L_a\circ \rho(S(\sw{h}{2})),\qquad S(\sw{h}{2})\sw{h}{1} = \varepsilon(h)1\]
+by involutivity.
+We claim that the radical of the pairing $\lambda(ab)$ is the ordinary Jacobson radical of $C$.
+Calculating the trace along a composition series of the regular module,
+we see that the ordinary trace of each simple matrix block of the semisimple quotient occurs with positive multiplicity.
+The first assertion follows from the equivariance of this pairing.
+
+Suppose that $C$ is semisimple as an ordinary algebra.
+Then the inverse of the regular trace pairing gives an invariant separability element,
+since on a block of size $s$ it is $s^{-1}\sum_{i,j}E_{ij}\otimes E_{ji}$.
+Thus, every epimorphism of right $C$-modules in the category splits,
+since we can take a $J$-linear section and average it over this element.
+
+To prove the second assertion, we apply the above argument to the unitization $C := \mathbf{1}\oplus A$.
+By the augmentation, its radical is contained in $A$.
+The image of $A$ in the semisimple quotient is nonzero, since the radical is nilpotent and the multiplication of $A$ is surjective.
+Thus, there exists a $J$-linear right-module projection from the regular module of the quotient onto this augmentation ideal.
+Its value at the unit is a nonzero invariant, which lifts to $A$ by exactness of invariants.
+For the corresponding categorical radical criterion see Coulembier--Stroi\'nski--Zorman~\cite[Theorem~7.1]{coulembier-exact}.
+\end{proof}
+
+
+Using these lemmas, we prove the following finiteness result.
+\begin{proposition}\label{prop:sphere-finiteness}
+Let $B = \bigoplus_{j\geq 0} B_j$ be a graded algebra object in $\operatorname{Ind}(K)$ with $B_0 = \mathbf{1}$ and $\mu\circ c_{B,B} = \mu$.
+Suppose that $B$ is generated by the finite-dimensional object $B_1$.
+Then $R$ is finitely generated as an algebra and $B$ is finitely generated as an $R$-module.
+\end{proposition}
+\begin{proof}
+In this proof, we consider only $J$-stable ideals and right ideals.
+We first show that if $B$ has no invariants of positive degree, then $B$ is finite-dimensional.
+Suppose to the contrary that $B$ is infinite-dimensional.
+Then all graded pieces are finite-dimensional and nonzero, and every product $B_i B_j \to B_{i+j}$ is surjective.
+Let us take a graded ideal maximal among those with infinite-dimensional quotient.
+Such an ideal exists by Zorn's lemma, since the union of any chain of these ideals still leaves every finite piece nonzero.
+We replace $B$ by this quotient, which satisfies the same hypothesis by the exactness of invariants.
+Every nonzero graded ideal now contains $B_{\geq t} = \bigoplus_{j\geq t} B_j$ for some $t$,
+and every graded right ideal is two-sided by braided commutativity.
+
+Since $K$ has only finitely many simple objects up to isomorphism, there exists a simple object $X$ such that $\Hom(\mathbf{1},X B_j)\neq 0$ for infinitely many $j$.
+We take $n>d_X$ nonzero maps of this form in distinct degrees.
+By Lemma~\ref{lem:sphere-free-bound}, their right $B$-linear extension has nonzero kernel,
+which is graded after shifting each copy of the source by the corresponding degree.
+Among the sublists whose right $B$-linear extension has nonzero kernel, we take a minimal one.
+Such a list contains at least two maps.
+Indeed, if it consisted of a single map, the nonzero image $E \subset B_j$ of the corresponding map $X^*\to B_j$ would satisfy $EB_{\geq t} = 0$ for some $t$,
+whereas $EB\supset B_{\geq u}$ for some $u$.
+This gives $B_{\geq u+t} = B_{\geq u}B_{\geq t} = 0$, a contradiction.
+
+By the minimality of the sublist, each coordinate projection is injective on the graded kernel,
+and its image is a nonzero right ideal of finite codimension.
+Comparing two such projections, we obtain a right $B$-linear isomorphism between ideals of finite codimension which shifts the degree.
+By the naturality of the braiding, this is also left $B$-linear.
+Interchanging the two projections if necessary, we may assume that the shift $h$ is positive.
+Thus, by restricting to sufficiently large degrees, we obtain a bimodule isomorphism
+\[T \colon B_{\geq t}\overset{\sim}{\longrightarrow} B_{\geq t+h}\]
+of degree $h$, $t>0$.
+Since $T$ is a bimodule map, the image of $T-\id$ is a two-sided ideal of the nonunital algebra $B_{\geq t}$.
+In the quotient, each vector is identified with its image under $T$.
+The quotient has underlying object $\bigoplus_{i=t}^{t+h-1} B_i$, by the colimit of the isomorphisms in each residue class.
+Moreover, the multiplication of the quotient is surjective since each vector has a representative in arbitrarily high degree.
+This contradicts Lemma~\ref{lem:sphere-idempotent}.
+
+
+We now consider the general case.
+Since the quotient by $R_{>0}B$ has no invariants of positive degree, it is finite-dimensional by the above argument.
+Thus, we can take $d>0$ such that $B_d = \sum_{j=1}^d R_j B_{d-j}$.
+Multiplying this equality by $B_{n-d}$ and using induction on $n$,
+we see that the first $d$ homogeneous components generate $B$ over the subalgebra generated by $R_1,\ldots,R_d$.
+Taking invariants, we obtain the assertion for $R$ as well.
+\end{proof}
+
+
+\subsection{The algebra of disk braid coinvariants}
+For $Q := \bigoplus_i Q_i$ as in Section~\ref{sec:sphere-rigidity}, put
+\[B := T(Q)/(\id-c_{Q,Q})\]
+in $\operatorname{Ind}(K)$, where $(\id-c_{Q,Q})$ denotes the ideal generated by the image of $\id-c_{Q,Q}$ in degree two.
+By the relations for adjacent crossings, $B$ is commutative in the above sense.
+We grade $B$ by the multiplicities of the colors.
+We call such a multidegree $\beta \in \mathbb{N}_0^I$ a \emph{content}.
+We say that a content is \emph{nonempty} if $|\beta| = \sum_i\beta_i>0$.
+
+The space $B_\beta$ is the quotient of any ordered tensor word of content $\beta$ by the color-preserving braids.
+To see this, note that the summands of $T(Q)_\beta$ correspond to all orders of these colors.
+The relations identify the summands along all elementary positive and inverse braids, leaving only the loops at one chosen ordering.
+Full twists give $\theta_{B_\beta} = \id$, since the individual twists are trivial.
+Products for any ordered splitting of the content are surjective.
+
+By Proposition~\ref{prop:sphere-finiteness} applied to the total grading,
+$R = B^J = \Hom_K(\mathbf{1},B)$ is central and finitely generated, and $B$ is finite over $R$.
+Let $\mathfrak{a} \subset R$ be the homogeneous ideal spanned by the spaces $R_\beta$ for which every $\beta_i>0$.
+
+Recall that a commutative algebra object $A$ of $K$ is called \emph{connected} if $A^J = \mathbb{C}1$ and \emph{\'etale} if its multiplication splits as an $A$-bimodule map in $K$.
+A right $A$-module with action $\rho\colon UA \to U$ is called \emph{local} if $\rho \circ c_{A,U}\circ c_{U,A} = \rho$.
+We denote by $K_A^{\mathrm{loc}}$ the category of local right $A$-modules.
+
+We show that the localization of $B$ at each maximal ideal not containing $\mathfrak{a}$ has the following property.
+\begin{lemma}\label{lem:sphere-local}
+Let $\mathfrak{m}$ be a maximal ideal of $R$ with $\mathfrak{a} \not\subset \mathfrak{m}$.
+Let $R' = R_{\mathfrak{m}}$ and $B' = B_{\mathfrak{m}}$.
+The generators induce an isomorphism of $R'$-modules $R'\otimes Q \to B' ;\; r\otimes x \mapsto r x$, and $B'$ is separable over $R'$.
+\end{lemma}
+\begin{proof}
+Put $A := B/\mathfrak{m}B$.
+Since $B$ is finite over $R$, $A$ is finite-dimensional.
+Since taking invariants is exact and $(\mathfrak{m}B)^J = \mathfrak{m}$ by the Haar projection, $A$ is connected.
+By Lemma~\ref{lem:sphere-idempotent}, the ordinary Jacobson radical $N_0$ of $A$ is $J$-stable.
+By the argument using the regular trace in the proof of the same lemma, $\bar A := A/N_0$ is a nonzero connected \'etale algebra.
+We can take $s\in R_\gamma$ nonzero at $\mathfrak{m}$ with $\gamma_i>0$ for every $i$.
+Its image in $\bar A$ is a nonzero scalar.
+Since $s$ is a sum of products of the generators using every color, each map $Q_i\to \bar A$ is nonzero.
+The $Q_i$ are distinct simples, so the induced map $Q\to \bar A$ is monic.
+The spherical dimensions in $K$ agree with Frobenius--Perron dimensions.
+By \cite[Corollary~3.32]{dmno-witt},
+\[\operatorname{FPdim} K_{\bar A}^{\mathrm{loc}} = \frac{\dim K}{d_{\bar A}^2}.\]
+The left-hand side is at least $1$, while the embedding gives $d_{\bar A}\geq d_Q = \sqrt{\dim K}$.
+Hence, $Q\cong \bar A$ and $K_{\bar A}^{\mathrm{loc}} \simeq \mathrm{Vect}_{\mathbb{C}}^{\mathrm{fd}}$.
+The right $\bar A$-module $N_0/N_0^2$ has trivial twist, hence is local by balancing since $\theta_{\bar A} = \id$.
+If nonzero, it would contain the regular $\bar A$, contradicting $N_0^J=0$ and exactness of invariants.
+Nilpotence gives $N_0=0$.
+
+By Nakayama's lemma, the map $R'\otimes Q \to B'$ is surjective.
+We define a pairing on $R'\otimes Q$ by multiplying the images of two elements and applying the Haar projection $B'\to R'$.
+Modulo $\mathfrak{m}$, this projection is the normalized regular trace of $A$ by connectedness and invariance.
+Since $A$ is semisimple, the matrix of the pairing is invertible modulo $\mathfrak{m}$, and hence over the local ring.
+Thus, the map has a left inverse and $B'$ is free over $R'$.
+
+The ordinary regular trace form $t(xy) = \Tr_{R'}L_{xy}$ is perfect modulo the maximal ideal and hence perfect.
+For dual bases $e_i,e^i$, associativity and symmetry imply that $\sum e_i\otimes e^i$ centralizes the two outer actions.
+Since $t(x\sum e_i e^i) = \Tr L_x = t(x)$, multiplication sends this element to $1$.
+Therefore, the algebra is separable even if $R$ is not reduced.
+\end{proof}
+
+\subsection{Hochschild chains with invariant entries}
+We use ordinary Hochschild homology over $\mathbb{C}$.
+For $D=R,B$, we write $C_n(D,B) := B\otimes D^{\otimes n}$ with the coefficient in the first position.
+We denote by $b_n$ the Hochschild boundary.
+For $n\geq 1$, its last term is the map
+\[C_n(D,B) \longrightarrow C_{n-1}(D,B);\; e\otimes a_1\otimes \cdots\otimes a_n \longmapsto (-1)^n a_ne\otimes a_1\otimes \cdots\otimes a_{n-1}.\]
+
+We prove the following proposition.
+\begin{proposition}\label{prop:sphere-hh}
+Put
+\[U := \Coker (\mathrm{HH}_3(R,B) \longrightarrow \mathrm{HH}_3(B,B)),\]
+where the map is induced by inserting central entries.
+Then $U$ is a finite multigraded $R$-module and
+\begin{equation}\label{eq:hh-surjectivity}
+U_\alpha = 0\quad(\alpha_i\gg0\text{ for all }i).
+\end{equation}
+\end{proposition}
+\begin{proof}
+For an ordinary algebra $D$, put $D^e := D\otimes D^{\mathrm{op}}$.
+Since $B^e$ is finite over the noetherian ring $R^e$,
+we may use resolutions by finite free modules through degree four to compute the Tor groups.
+Thus, $U$ is a finite $R$-module.
+
+At a maximal ideal $\mathfrak{m}$ as in Lemma~\ref{lem:sphere-local}, we localize both copies of $R$ at $\mathfrak{m}$.
+This computes the localization of the Tor groups because the two central actions agree on the coefficient module.
+With $R',B'$ as in that lemma, put $S = (R')^e,\ T = (B')^e$.
+Then $T$ is flat over $S$, and
+\[T \otimes_S R'\longrightarrow B'\]
+is multiplication $B'\otimes_{R'}B'\to B'$, split $T$-linearly by separability.
+Consequently
+\[\mathrm{Tor}^{S}_3(B',R') = \mathrm{Tor}^{T}_3(B',T \otimes_S R') \longrightarrow \mathrm{Tor}^{T}_3(B',B')\]
+is surjective.
+To identify the map, we extend the bar resolution of $R'$ by $T$, multiply the two outside factors into $B'$,
+and insert the internal factors by $R'\hookrightarrow B'$.
+This is a map of projective resolutions lifting the displayed multiplication.
+On chains it gives precisely the insertion of central entries.
+The original bar resolutions, localized at both outside actions,
+map to the local bar resolutions by the natural localization maps on the inner factors, hence induce the same comparison on homology.
+
+Thus, by the Nullstellensatz and the finite generation of $U$, we have $\mathfrak{a}^h U = 0$ for some $h$.
+We fix finite homogeneous generating sets of $R$ and $U$.
+For all $\alpha_i$ sufficiently large, a monomial contributing to $U_\alpha$, after the bounded shift by a generator of $U$,
+can be partitioned into $h$ subproducts whose multidegrees are positive in every coordinate, and a remainder.
+At each step choose at most one factor for each coordinate.
+This reduces each coordinate by at most $|I|$ times the largest coordinate of the multidegrees of the chosen generators of $R$.
+Therefore, \eqref{eq:hh-surjectivity} holds even if $R$ has several components or nilpotents.
+\end{proof}
+
+
+\section{Periods on the boundary of the moduli space of spheres}\label{sec:sphere-periods}
+
+
+\subsection{Canonical one-forms and their restrictions}
+In this section, we prove Theorem~\ref{thm:sphere-rigidity} and Proposition~\ref{thm:sphere-units}.
+We denote by $M_{0,n}$ the moduli space of smooth genus-zero curves with $n$ ordered markings and by $\overline M_{0,n}$ its stable compactification.
+Following Godfard~\cite[Section~2]{godfard-semisimplicity},
+we use the smooth proper Deligne--Mumford (DM) stacks of twisted stable curves $\mathfrak{X}_{g,n} := \mathcal{M}_g^n(r)$ with $r$-th roots of the nodal smoothing parameters and of the tangent lines at the markings.
+Their fundamental groups are the parametrized mapping class groups modulo $r$-th powers of twists.
+Clutching is algebraic, and the block local systems factor along it with the annulus factors specified above.
+We use ordered markings,
+retaining the actions of the finite inertia (automorphism) groups even after trivializing a marking or node root at a point.
+The stacks are compact K\"ahler orbifolds,
+and the block systems and their duals are semisimple by Godfard~\cite[Theorem~1.1]{godfard-semisimplicity}.
+
+We recall the following facts on harmonic one-forms (see~\cite[Theorem~4.27 and Remark~5.4]{godfard-rigidity}).
+Let $E$ be a semisimple complex local system on a smooth proper K\"ahler algebraic DM stack.
+Every first cohomology class with coefficients in $E$ has a canonical harmonic representative.
+The pullback of $E$ by an algebraic map from such a stack is also semisimple.
+Taking the canonical representative commutes with these pullbacks, direct sums and morphisms of semisimple local systems.
+By uniqueness, the direct sum of harmonic metrics gives the direct sum of the canonical lifts.
+For a morphism $u\colon E\to F$ of local systems,
+we apply naturality under isomorphisms to the automorphism
+$E\oplus F \to E\oplus F ;\; (x,y) \mapsto (x,y+u x)$ and the class $(\tau,0)$.
+The second component gives naturality for $u$.
+A pluriharmonic metric gives the decomposition $D=D'+D''$ of the flat connection from nonabelian Hodge theory, with proportional Laplacians.
+Closedness under both $D'$ and $D''$ characterizes harmonic one-forms by the K\"ahler identities: the adjoint of wedging with the K\"ahler form vanishes on one-forms.
+In this degree the functorial statement does not require maps to preserve a chosen K\"ahler metric.
+
+In degree one, cohomology agrees with the cohomology of the orbifold fundamental group.
+For a path $\gamma\colon x \to y$, we denote by $T_\gamma \colon E_y \to E_x$ the inverse of parallel transport.
+We write paths in the order in which they are traversed.
+For a closed one-form $\omega$, put $b(\gamma) := \int_\gamma\omega$ in the parallel trivialization at $x$
+and consider the affine map $A_\gamma\colon E_y \to E_x ;\; z \mapsto T_\gamma z+b(\gamma)$.
+Then $A_{\gamma\eta} = A_\gamma \circ A_\eta$, since $b(\gamma\eta) = b(\gamma)+T_\gamma b(\eta)$.
+The cohomology class is zero precisely when all $A_\gamma$ for loops based at $x$ have a common fixed point.
+For the canonical harmonic representative a restriction by an algebraic map as above vanishes identically if its class is zero.
+
+We use the following lemma to compare the restrictions of a harmonic one-form.
+\begin{lemma}\label{lem:sphere-slice}
+Let $A,D,Z$ be smooth proper K\"ahler algebraic DM stacks and let $f \colon A\times D \to Z$ be an algebraic map.
+Let $E$ be a semisimple complex local system on $Z$
+and let $\omega$ be the canonical harmonic representative of a degree-one class with coefficients in $E$.
+For $d\in D$, consider the map $f_d\colon A \to Z;\;a \mapsto f(a,d)$.
+For a path $\gamma \colon d \to d'$ in the orbifold $D$, parallel transport along $f(a,\gamma)$ gives a flat isomorphism
+\[P_\gamma \colon f_d^*E \longrightarrow f_{d'}^*E.\]
+Then
+\begin{equation}\label{eq:slice-restriction}
+f_{d'}^*\omega = P_\gamma f_d^*\omega.
+\end{equation}
+\end{lemma}
+\begin{proof}
+By homotopy invariance with local coefficients, \eqref{eq:slice-restriction} holds in cohomology.
+This follows, for example, by applying the prism operator to the classifying spaces.
+Note that the homotopy need not be algebraic.
+Since its endpoints are algebraic maps,
+the pullbacks of the local systems are semisimple and the pullbacks of the forms are the canonical representatives.
+Since taking these representatives commutes with $P_\gamma$, we obtain \eqref{eq:slice-restriction} as an equality of one-forms.
+Paths include automorphisms of an object in the stack.
+If a permutation of markings preserves the class, one may also identify the endpoint by that permutation with its equivariance isomorphism.
+\end{proof}
+
+
+\subsection{Clutching and disk braid coinvariants}
+We fix $\alpha$ satisfying \eqref{eq:hh-surjectivity} with $n\geq 5$, and put $\mathcal{X}_s := \mathfrak{X}_{0,s}$.
+Let $E := W_\alpha^*$ be the dual of the local system of conformal blocks.
+The restriction map from the group in \eqref{eq:sphere-vanishing} to $H^1(\mathcal{X}_n,E)$ is injective.
+Indeed, the subgroup normally generated by the twist powers in the ordered group is stable under all color-preserving permutations,
+and finite-index restriction is injective in characteristic zero.
+Let us take a class in the cohomology group in \eqref{eq:sphere-vanishing}.
+Its canonical harmonic representative $\omega$ on $\mathcal{X}_n$ is equivariant for these permutations.
+
+For $t=4,5$, we write $\alpha = \sum_{j=1}^t\beta_j$ as a sum of nonempty contents and put $h_j := \sum_i\beta_{j,i}$.
+We partition the markings into ordered lists with these contents.
+If $h_j\geq 2$, we attach an $(h_j+1)$-pointed sphere carrying the $j$-th list at the $j$-th marking of a central $t$-pointed sphere.
+If $h_j=1$, we leave this marking unchanged.
+Thus, we obtain a map
+\[f \colon \mathcal{X}_t\times \prod_{j:h_j\geq 2}\mathcal{X}_{h_j+1} \longrightarrow \mathcal{X}_n.\]
+In the root construction of Godfard~\cite[Remarks~2.3 and~2.5]{godfard-semisimplicity},
+we take the tensor product of the two tangent roots with zero section at each new node.
+Note that in the equation $zw=t'$, the normal coordinate $t'$ transforms by the product of the two branch derivatives.
+We retain all other node and marking roots.
+Each edge of a stable genus-zero tree is determined by its partition of the leaves.
+Thus, clutching is compatible with tree refinement up to the canonical isomorphisms of tensor products of lines.
+Changing the identification at a node acts by a power of its twist.
+
+We keep each list consecutive in a cyclic order and write $\ell_{j,a}$ for its colors.
+Smoothing the new nodes radially in oriented collars with specified roots identifies the fiber of $f^*W_\alpha$ at smooth factors with
+\[\mathcal{H} := \Hom_K(\mathbf{1},U_1\otimes \cdots \otimes U_t), \qquad U_j := Q_{\ell_{j,1}}\otimes \cdots \otimes Q_{\ell_{j,h_j}}.\]
+We use this uncut sphere throughout, with no dimension or Frobenius--Schur factor at a node.
+
+We lift paths in the smooth factors to tangent frames and their roots, keeping the endpoint identifications, including permutations.
+In this way, we obtain all loops modulo $r$-th powers~\cite[Remarks~2.3, 2.5 and~2.7]{godfard-semisimplicity}.
+We smooth along the framed directions at a uniformly small radius on each compact path;
+coordinate germs with the same derivative can be interpolated after shrinking the collars.
+In the coordinate disk $\Delta_u$ of a root chart $u^r=t'$, the maps $\Delta_u \to \Delta_u;\; u\mapsto \tau u$, $1\geq \tau\geq 0$, give a homotopy preserving endpoint identifications.
+A full turn of one branch frame winds $t'$ once and specializes to the corresponding root automorphism.
+
+Thus, motions of the central marks carry the disks rigidly, giving the braidings and twists of the $U_j$ by the hexagon and balancing.
+They may be read as disk braids by fixing a disjoint auxiliary disk.
+Motions in a complementary disk act by ribbon braids on its list alone.
+Even for two leaves, when the ordered three-point factor has no continuous moduli,
+the output framing gives the full two-leaf twist by inertia.
+Exchanging equal colors uses a path to the permuted marking and its endpoint isomorphism: the smoothed half braid is determined up to full twists and marking rotations,
+not by taking a square root of a twist scalar.
+
+
+We next show that the restriction of $\omega$ can be described in terms of disk braid coinvariants.
+\begin{lemma}\label{lem:sphere-descent}
+Let $d$ be a point of the product of the complementary factors and let
+\[p \colon \mathcal{H} \longrightarrow \overline{\mathcal{H}} = \Hom_K(\mathbf{1},B_{\beta_1}\otimes \cdots \otimes B_{\beta_t})\]
+be the quotient map.
+There is a unique harmonic one-form $\bar\omega$ on $\mathcal{X}_t$ with values in the dual of the quotient system
+such that $f_d^*\omega = p^\vee\bar\omega$, where $p^\vee$ is the dual map.
+Under the identifications above $\bar\omega$ is independent of the complementary choices and of the assignment of ordered markings of the given colors to the lists.
+\end{lemma}
+\begin{proof}
+By \eqref{eq:slice-restriction}, the form is invariant under motions in each complementary disk.
+By taking parallel transport along the ordered lift and then applying the permutation at the endpoint,
+we see that the form is invariant under all color-preserving disk braids.
+The kernel of each quotient map is a sum of images of differences between braid operators and the identity map.
+Since the spaces are finite-dimensional, it suffices to take a finite sum.
+The functor $\Hom_K(\mathbf{1},-)$ is exact, and hence preserves the resulting cokernel.
+This proves the existence and uniqueness of the factorization.
+
+Naturality of block crossings and twists makes the quotient flat in the central variable.
+For the same reason, splittings in $K$ of the maps $U_j \to B_{\beta_j}$ induce a splitting of local systems on $\mathcal{X}_t$.
+The descended form is therefore harmonic.
+For different specializations of the disks, we use \eqref{eq:slice-restriction} and the fact that discrepancies between paths act by disk braids.
+To compare assignments of markings,
+we choose color-preserving bijections of the ordered leaf lists and use the original permutation equivariance.
+The remaining ambiguity again acts by disk braids.
+\end{proof}
+
+For $t=4,5$, we use the \emph{real chamber}, that is,
+the connected component of $M_{0,n}(\mathbb{R})$ determined by the cyclic order of the leaves up to reversal.
+If we fix three leaves at $0,1,\infty$, the other leaves vary in ordered intervals.
+Thus, the smooth chamber is contractible.
+We choose continuous marking directions, noting that the leaf twists are trivial.
+At each nodal corner, we choose the smoothing signs which restore the given order.
+Transition functions between inward smoothing coordinates for a given divisor are positive units, with unique positive $r$-th roots.
+Hence roots extend consistently along the edges and at simultaneous collisions.
+Approaching a corner by any two inward paths gives the same identification with $\mathcal{H}$,
+by parallel transport in the smooth chamber followed by passage to the limit in a common product root chart.
+Changing the lift at a node acts by a power of the twist on the tensor product for that group of markings.
+It acts trivially on the quotient $B_\beta$, since $\theta_{B_\beta} = \id$.
+Orders within disks are already identified by Lemma~\ref{lem:sphere-descent}.
+
+
+
+\subsection{The four-point period and Hochschild boundaries}
+We use $a,b,c,d,e$ to denote homogeneous elements of $B$ and also their positions in a planar tree.
+We denote their contents by $\beta_a,\beta_b,\ldots$, respectively.
+For four nonempty contents with sum $\alpha$,
+we integrate the form of Lemma~\ref{lem:sphere-descent} in the above trivialization along the oriented associativity interval $((ab)c) \to (a(bc))$,
+with fourth slot $e$.
+In the coordinates $(a,b,c,e) = (0,t,1,\infty)$, this runs from $t=0$, with partition $ab\mid ce$, to $t=1$, with partition $bc\mid ea$.
+We denote the resulting functional by $\xi(a,b,c;e)$.
+Note that the entry after the semicolon is last in the planar order but first in the Hochschild chain, that is,
+\[\xi(a,b,c;e) = \xi\bigl(e \otimes a \otimes b \otimes c\bigr).\]
+Here a functional on $\Hom_K(\mathbf{1},U)$ is identified with the unique morphism $U\to \mathbf{1}$ in $K$ inducing it, by semisimplicity.
+Equivalently, extend by precomposing with the Haar projection.
+We set $\xi$ equal to zero on all other total multidegrees and whenever any slot has degree zero.
+
+The following lemma relates this integral to the Hochschild boundary.
+\begin{lemma}\label{lem:sphere-cocycle}
+The functional $\xi$ satisfies
+\begin{equation}\label{eq:cyclic-period}
+\xi(b,c,d;a) = -\xi(a,b,c;d),
+\end{equation}
+and annihilates Hochschild boundaries, i.e.
+$\xi\circ b_4 = 0$.
+In chain order $(e,a,b,c,d)$ this means
+\begin{equation}\label{eq:period-cocycle}
+\xi(b,c,d;ea)-\xi(ab,c,d;e)+\xi(a,bc,d;e) -\xi(a,b,cd;e)+\xi(a,b,c;de) = 0.
+\end{equation}
+\end{lemma}
+\begin{proof}
+We first prove \eqref{eq:cyclic-period}.
+On invariant tensors, moving the first factor $B_\beta$ past the other factors by the braiding gives the pivotal rotation composed with $\theta_{B_\beta}$ or its inverse according to the crossing,
+as we see by bending the ribbon.
+Since $\theta_{B_\beta}=\id$, this is the pivotal rotation, which for $J$ is the ordinary cyclic permutation.
+The latter commutes with the Haar projection on the total tensor product: the iterated coproduct of the normalized integral of $J$ is cyclically invariant,
+since the integral is the normalized regular character of $J^*$.
+Cyclic comparisons thus extend to ordinary tensors, even though an arbitrary interchange need not be a $J$-map.
+This rotation changes the initial slot of the cyclic presentation, carrying each disk along, without exchanging actual leaves.
+A one-step rotation of the four slots interchanges the ends of the associativity interval.
+This proves \eqref{eq:cyclic-period}.
+
+
+We next prove \eqref{eq:period-cocycle}.
+For five nonempty contents in cyclic order $a,b,c,d,e$, we use the coordinates $(a,b,c,d,e) = (0,u,v,1,\infty)$.
+The closure of the chamber $0<u<v<1$ in $\overline M_{0,5}(\mathbb{R})$ is the pentagon obtained by separating the two triple collisions at $(0,0)$ and $(1,1)$.
+
+On the $ab$-edge, degenerating the five-point sphere at $ab$ gives the same refined tree as attaching to the four-point sphere $ab,c,d,e$ a three-point component joining the disks $a,b$.
+The pullbacks agree by compatibility of clutching, and \eqref{eq:slice-restriction} allows this specialized disk in place of any smooth one.
+Both quotient maps from the original leaf block concatenate the lists and pass to braid coinvariants.
+Since the map to the five disk quotients is onto,
+the restriction of the one-form in our common trivialization is the four-point form precomposed with $B_{\beta_a}\otimes B_{\beta_b} \to B_{\beta_a+\beta_b}$.
+The same argument applies to $bc,cd,de,ea$; for $ea$ start at $b$ by pivotal rotation, without reversing any annulus.
+
+The two oriented paths in the pentagon are given as follows:
+\begin{align*}
+(((ab)c)d)&\longrightarrow ((a(bc))d) \longrightarrow (a((bc)d)) \longrightarrow (a(b(cd))), \\
+(((ab)c)d)&\longrightarrow ((ab)(cd)) \longrightarrow (a(b(cd))).
+\end{align*}
+The fixed pairs are $de,bc,ea$ on the first path and $ab,cd$ on the second path.
+For the last edge of the first path, we use the cyclic rotation.
+On the open chamber, the closed form has a primitive which extends to each lifted corner by local exactness in the product root chart.
+Thus, the difference between the endpoint values of a primitive is the same for the two paths; differentiability of a real $r$-th root at zero is not required.
+Evaluating along both paths on the same constant element of $\Hom_K(\mathbf{1},U_1\cdots U_5)$ gives \eqref{eq:period-cocycle} on invariant tensors.
+
+Precomposing with the Haar projection gives the same equality on the whole underlying space,
+since the multiplications are $J$-linear and cyclic permutation commutes with the projections.
+If one of $a,b,c,d$ equals the unit, adjacent terms cancel by normalization.
+For $e=1$ the identity reduces to \eqref{eq:cyclic-period}.
+This proves \eqref{eq:period-cocycle} in all degrees.
+\end{proof}
+
+
+\subsection{Vanishing on four-point strata}
+As an application of Proposition~\ref{prop:sphere-hh} and Lemma~\ref{lem:sphere-cocycle}, we prove the following proposition.
+\begin{proposition}\label{prop:sphere-four-point}
+For every splitting of $\alpha$ into four nonempty contents and every choice of complementary disks,
+the restriction of $\omega$ to the varying four-pointed sphere vanishes identically.
+\end{proposition}
+\begin{proof}
+We first show that $\xi$ vanishes on $B\otimes R^{\otimes 3}$, where $e$ is in the first position.
+Since the other three factors are invariant, the Haar projection replaces the first factor $B$ by $R$.
+Four invariant factors give unit labels.
+A trivial system on $\mathcal{X}_4$ has zero first cohomology, since the inertia is finite and the coarse space is $\mathbb{P}^1$.
+The corresponding harmonic form therefore vanishes.
+Here we use the flat inclusions of copies of $\mathbf{1}$ in each $B_\beta$; the resulting tensors need not span $\overline{\mathcal{H}}$.
+
+By \eqref{eq:period-cocycle}, $\xi$ vanishes on Hochschild boundaries.
+By \eqref{eq:hh-surjectivity}, every homology class of degree $\alpha$ has a representative in $B\otimes R^{\otimes 3}$.
+Thus, $\xi$ vanishes on all cycles.
+Since the component of degree $\alpha$ is finite-dimensional, by duality there exists a linear functional $\varphi$ of degree $\alpha$ on the space of $2$-chains such that,
+with the same convention $\varphi(a,b;e) = \varphi(e\otimes a\otimes b)$, we have
+\begin{equation}\label{eq:period-coboundary}
+\xi(a,b,c;e) = [\varphi(b,c;ea)+\varphi(a,bc;e)] -[\varphi(ab,c;e)+\varphi(a,b;ce)].
+\end{equation}
+We may take $\varphi$ to be $J$-invariant.
+Indeed, the Haar projections commute with the differentials: adjacent multiplication is equivariant,
+and multiplication across the last and first positions uses a cyclic permutation, which commutes with the projections.
+
+For fixed contents,
+view both brackets in \eqref{eq:period-coboundary} as functionals on $\overline{\mathcal{H}}$ in the trivialization along the interval.
+Each term in the first bracket factors through multiplication of $bc$ or $ea$ into an object of twist $1$.
+Thus, the terminal inertia fixes this bracket.
+Similarly the initial inertia fixes the second bracket by multiplication of $ab$ or $ce$.
+We denote the second and first brackets by $P_0,P_1$, respectively, so $\xi = P_1-P_0$.
+Base the inertia loops $\gamma_0,\gamma_1$ at the initial endpoint, using the associativity interval to reach the terminal endpoint.
+For $T_i = T_{\gamma_i}$ we have
+\[b(\gamma_0) = 0,\qquad b(\gamma_1) = (\id-T_1)\xi.\]
+The isotropy loops themselves are constant in local charts, and the return path contributes $-T_1\xi$.
+Since $T_iP_i = P_i$, the affine actions $A_{\gamma_i}$ have the common fixed point $-P_0$.
+
+Peripheral loops about $0,1$ transported along this interval generate the fundamental group of the coarse punctured sphere.
+Imposing the $r$-th power relations at $0,1,\infty$ gives $\pi_1(\mathcal{X}_4)$ up to marking rotations, which act trivially here.
+The restricted class is zero, hence its canonical harmonic representative vanishes identically.
+Pulling back along the disk quotients gives the assertion for the original form.
+\end{proof}
+
+\subsection{Restriction to the boundary}
+We now prove the following theorem stated in Section~\ref{sec:sphere-rigidity}.
+\begin{theorem}\label{thm:sphere-rigidity}
+There exists a constant $c$ depending only on $M$ such that
+\[H^1(\Gamma_\alpha[r],W_\alpha^*) = 0 \qquad(\alpha_i \geq c\text{ for all }i).\]
+\end{theorem}
+\begin{proof}
+Let $c$ be sufficiently large so that \eqref{eq:hh-surjectivity} holds and $n\geq 5$ whenever $\alpha_i \geq c$ for all $i$.
+Assume that $\alpha_i \geq c$ for all $i$.
+Since the restriction to the ordered group is injective, it suffices to show that the class of $\omega$ on $\mathcal{X}_n$ is zero.
+
+For $s\geq 5$, $\dim\mathcal{X}_s = s-3\geq 2$.
+By Godfard~\cite[Corollary~5.5(3)]{godfard-rigidity},
+restriction to the normalization of the full boundary is injective on $H^1$ with coefficients in any semisimple complex local system.
+Each component of this normalization corresponds to a partition of the ordered markings into two sets of sizes $a-1,b-1$,
+where $a,b\geq 3$ and $a+b=s+2$.
+There is no branch exchange, since the markings are ordered.
+The clutching map from $\mathcal{X}_a\times \mathcal{X}_b$ to that component is a $\mu_r$-gerbe.
+Indeed, the two branch roots have prescribed tensor product, the smoothing root.
+Locally we may choose the first root, which determines the second, and their automorphisms over the node are $(z,z^{-1})$, $z\in \mu_r$.
+All other roots are unchanged.
+Pullback is therefore injective on $H^1$ by Leray, since finite groups have no positive-degree cohomology over $\mathbb{C}$.
+
+For each product, we fix a point of each factor represented by a trivalent tree.
+It suffices to consider the two restrictions obtained by fixing one of these points at a time.
+Suppose that the class vanishes on both slices. Then the canonical harmonic form restricts to zero on both of them.
+By Lemma~\ref{lem:sphere-slice}, it vanishes on every slice in either direction.
+Their tangent spaces span the tangent space of the product.
+The pulled-back local systems remain semisimple, so we can repeat this argument on the smaller factors.
+The three-point stack is a finite gerbe over a point, so its $H^1$ is zero.
+Thus, we need only consider restrictions to stable trees with one four-valent vertex and all other vertices trivalent.
+Removing the four-valent vertex partitions the original markings into four nonempty sets.
+Ordering the leaves in each and using compatibility of clutching,
+we obtain a slice on which $\omega$ vanishes by Proposition~\ref{prop:sphere-four-point}.
+Therefore, \eqref{eq:sphere-vanishing} holds.
+\end{proof}
+
+
+\subsection{Algebraic units in genus zero}
+As an application of Theorem~\ref{thm:sphere-rigidity}, we prove the following proposition.
+Here we no longer assume that the multiplicities $\alpha_i$ are sufficiently large.
+\begin{proposition}\label{thm:sphere-units}
+Let $\alpha \in \mathbb{N}_0^I$ with $\sum_i\alpha_i \geq 3$.
+Then all eigenvalues of the action of each element of $\Gamma_\alpha$ on $V_\alpha$ are algebraic units.
+\end{proposition}
+\begin{proof}
+We first suppose that the multiplicities satisfy the assumption of Theorem~\ref{thm:sphere-rigidity}.
+To apply arithmetic rigidity on a smooth quasiprojective scheme,
+let $F\to M_{0,n}$ be the algebraic bundle of nonzero tangent frames at the $n$ ordered markings.
+Put $P := \prod_i\mathfrak{S}_{\alpha_i}$ and
+\[X = (F\times {\mathrm{SL}}_{n+1}(\mathbb{C}))/P,\]
+where $P$ acts on the second factor by left multiplication via the permutation matrix with the one-dimensional sign representation adjoined.
+This is a smooth connected quasiprojective variety.
+The factor ${\mathrm{SL}}_{n+1}$ is simply connected,
+so the cover and the framed marked moduli interpretation identify $\pi_1 X = \Gamma_\alpha$.
+Equivalently, $X\to [F/P]$ is a bundle with simply connected fiber.
+
+Semisimplicity on the ordered group implies semisimplicity on the colored group by averaging over the finite quotient.
+Each irreducible constituent $W$ of $V_\alpha$ has determinant character of finite image,
+since the ordered subgroup has finite index and is generated by finitely many twists and frame rotations of finite image.
+Thus, the local system $E=\End_0 W$ of trace-zero endomorphisms is a direct summand of $W_\alpha^*$.
+
+Let $j \colon X \hookrightarrow \bar X$ be a smooth compactification with simple normal crossing boundary.
+At any boundary divisor a finite base change of a generic transverse curve lifts to the ordered cover.
+By the properness of $\overline M_{0,n}$, we obtain a stable limit of the marked curves.
+The monodromy on this cover is a product of powers of disjoint twists and rotations of marking frames.
+Indeed, in local node smoothings with nonzero trivializations of the marking lines on the stable base,
+each lifted frame differs from its trivialization by $t^a u(t)$,
+with $t$ a local parameter, $a \in \mathbb{Z}$, and $u$ holomorphic and nonzero at $0$.
+The special-linear factor contributes nothing.
+Hence, the local monodromy of $W$ and $E$ is finite; commuting local generators at crossings have finite joint image.
+
+By \cite[Theorem~1.1, Proposition~2.3 and Remark~2.4]{esnault-groechenig}, it remains to show that $H^1(\bar X,j_{!*}E) = 0$.
+Since the local monodromy is finite, we have $j_{!*}E = j_*E$ in the unshifted convention.
+By the Leray spectral sequence, this cohomology group injects into $H^1(X,E)$.
+Its classes restrict to zero on sufficiently small punctured neighborhoods of every boundary point, as we see by looking at the stalks.
+
+For a marking rotation, we multiply one frame by the parameter on $\mathbb{G}_m$ and take a small loop about zero.
+For each partition into two sets of at least two markings,
+we realize the Dehn twist about the vanishing cycle by a one-node smoothing in $\overline M_{0,n}$.
+For this purpose, we take a transverse algebraic curve at a general point of the corresponding divisor and nonvanishing algebraic frames near that point.
+The frames extend in the component charts of the plumbing, so the twist requires no extra marking rotation.
+In each case, we keep the special-linear coordinate constant upstairs and project to $X$.
+By properness the maps from the punctured curves extend to $\bar X$ at the missing points.
+Thus, the class restricts trivially to these loops, even when the limit lies in $X$.
+By the classification of labeled cut spheres, conjugation by mapping classes fixing each marking gives all twists for the same partition.
+For a cocycle $b$ in the image and any twist or marking rotation $T$,
+\[b(T)\in (T-\id)E,\qquad b(T^r) = (\id+T+\cdots+T^{r-1})b(T) = 0.\]
+The same conclusion holds after any ramification degree $l$, since $b(T^{lr}) = l b(T^r)$.
+The powers act trivially on the coefficients, so the cocycle descends to $\Gamma_\alpha[r]$.
+Equation \eqref{eq:sphere-vanishing} now gives the asserted vanishing.
+
+Thus, the representation on $W$ preserves a lattice over the ring of integers of a number field.
+Applying this to an element and its inverse, we see that every eigenvalue is an algebraic unit.
+
+
+Finally, we consider the case of arbitrary multiplicities.
+We may take a representative of the mapping class which fixes a disjoint auxiliary disk pointwise.
+In this disk, we add sufficiently many pairs $X_i,X_i^*$ so that the resulting multiplicities satisfy the assumption of Theorem~\ref{thm:sphere-rigidity}.
+By semisimplicity, there exist maps $\mathbf{1} \to X_i\otimes X_i^*\to \mathbf{1}$ whose composite is $\id_{\mathbf{1}}$.
+Since the representative is the identity on the disk, the original block is a direct summand for this operator.
+Therefore, the assertion follows from the first case.
+\end{proof}
+
+
+
+
+
+
+\section{Integral trace pairings in the center}\label{sec:trace-center}
+By Lemma~\ref{lem:reduce-field}, we may assume that $H$ is defined over $\overline{\mathbb{Q}}$.
+Let $p$ be a prime number.
+We extend scalars to $\overline{\mathbb{Q}}_p$ by a fixed embedding and normalize the valuation $\nu$ by $\nu(p)=1$.
+As usual, we put $\nu(0) = +\infty$.
+Put
+\[N = \dim H,\quad C = \Rep(H),\quad \mathcal{K} = Z(C) = \Rep(D(H)).\]
+The category $M$ of Section~\ref{sec:sphere-rigidity} and $\mathcal{K}$ are obtained from the same category over $\overline{\mathbb{Q}}$ by extension of scalars.
+We fix a complete set of representatives of the isomorphism classes of simple objects of $\mathcal{K}$.
+By a \emph{word}, we mean a specified tensor product of these representatives, including the empty product $\mathbf{1}$.
+For each ordered pair of words $X,Y$, we take a separate copy of $\Hom_{\mathcal{K}}(X,Y)$.
+We use the usual spherical structure, so that the trace is the ordinary trace.
+
+As a consequence of Proposition~\ref{thm:sphere-units}, we have the following lemma.
+\begin{lemma}\label{lem:colored-links}
+For every oriented framed link $J$ in $S^3$ colored by objects of $\mathcal{K}$, the unnormalized ribbon value satisfies
+\begin{equation}\label{eq:link-integrality}
+\nu\langle J\rangle\geq 0, \qquad \langle\emptyset\rangle = 1.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $i$ be a simple object and let $W$ be a word.
+Under the isomorphism
+\[\Hom_{\mathcal{K}}(i,W) \longrightarrow \Hom_{\mathcal{K}}(\mathbf{1},Wi^*);\; f \longmapsto (f\otimes \id_{i^*})\circ \coev_i,\]
+the action of a pure braid on $\Hom_{\mathcal{K}}(i,W)$ is the action on the corresponding sphere fixing the additional marking with label $i^*$.
+If necessary, we add copies of the unit object.
+Since the matrices are defined over $\overline{\mathbb{Q}}$, their eigenvalues are units at $\nu$ by Proposition~\ref{thm:sphere-units}.
+
+By additivity, we may assume that the colors are simple.
+By Alexander's theorem~\cite[Theorem~2.3]{kassel-turaev}, we may write the oriented link as the closure of a braid $\beta$.
+We give each strand the color of the corresponding component.
+Then $\beta$ preserves the word $W$ of labels, and some power of $\beta$ is pure.
+Hence, the eigenvalues of $\beta$ on each simple multiplicity space are integral.
+A change of framing only contributes a product of twist scalars.
+Thus, up to multiplication by these units, the value of the closure is
+\[\Tr_{\mathcal{K}}(\beta) = \sum_i d_i\operatorname{tr} (\beta_*|_{\Hom_{\mathcal{K}}(i,W)}),\]
+by ribbon closure and semisimplicity.
+Here $d_i$ are ordinary positive integers.
+\end{proof}
+
+
+
+\subsection{Contractions of tensors}
+We consider the following tensors, which we call the \emph{structural tensors}:
+\begin{itemize}
+    \item the identities, the duality isomorphisms of Hom spaces (bending a strand), the coevaluations and the evaluations (cups and caps),
+    \item the unit constraints, the associativity isomorphisms and the crossings of both signs,
+    \item the composition and the tensor product of morphisms.
+\end{itemize}
+Each has one output, possibly $\End_{\mathcal{K}}(\mathbf{1})$.
+We also consider the pairing
+\[P\colon \Hom_{\mathcal{K}}(X,Y)\times \Hom_{\mathcal{K}}(Y,X) \longrightarrow \overline{\mathbb{Q}}_p ;\; (f,g) \longmapsto \Tr_X(g\circ f)\]
+with no output and the tensor with two outputs
+\begin{equation}\label{eq:inverse-pairing}
+N^2P^{-1},
+\end{equation}
+where $P^{-1}$ is the inverse tensor of the perfect pairing.
+A \emph{complete contraction} of copies of these tensors is obtained as follows.
+We take finitely many copies and pair each output with an input indexed by the same ordered pair of words, using every input exactly once.
+The corresponding graph has one vertex for each occurrence of a tensor and one edge for each such pair.
+We do not use any additional morphisms (coupons in the ribbon diagrams).
+
+We prove the following lemma.
+\begin{lemma}\label{lem:full-contractions}
+Every complete contraction of copies of these tensors is integral at $\nu$.
+\end{lemma}
+\begin{proof}
+By the trace pairing, we identify the dual of $\Hom_{\mathcal{K}}(X,Y)$ with $\Hom_{\mathcal{K}}(Y,X)$.
+Pairing the output of each structural operation with a morphism gives a closed ribbon diagram with one coupon position
+for each input and output.
+Pairing the two outputs of $P^{-1}$ with two morphisms gives the trace pairing of these morphisms.
+By duality, we identify opposite positions with a column $\mathbf{1}\to Z$ and a row $Z\to \mathbf{1}$ so that their composition is $P$. Here we can take $Z=X^*Y$.
+Here we retain all label orientations and the actual duals in reversed order, also on self-dual labels.
+A contraction sums over dual bases of columns $u_j\colon \mathbf{1} \to Z$ and rows $v_j\colon Z \to \mathbf{1}$,
+with $v_j \circ u_k = \delta_{jk}\id_{\mathbf{1}}$.
+
+For each connected component, we first join the paired positions along a spanning tree.
+Between distinct diagrams, we simply connect the corresponding bundles of ribbons, which we call \emph{cables}.
+Indeed, after the other morphisms are fixed, the complement on each side is itself an invariant column or row,
+and the sum over a dual basis acts identically there.
+Each remaining pair in the combined diagram is joined by a cable carrying the projector $\Pi_Z$ to the full unit-isotypic part,
+not the identity on $Z$.
+In fact, we have $\Pi_Z = \sum_j u_j\circ v_j$.
+By retracting the columns and rows along the cable to their original positions, we obtain the required contraction.
+The connecting unit strand is invisible; naturality with the unit permits the cable to pass in front of the rest of the diagram.
+Here the local framings are taken to agree.
+The construction can be applied to the pairs successively.
+
+We explain our convention on duality for the chosen representatives.
+For a non-self-dual pair, we use an actual dual and the pivotal identification with the bidual.
+For a self-dual simple object, we choose an invariant nondegenerate bilinear form $B$.
+Since the transpose of $B$ is invariant by involutivity, we have $B^{\mathsf{t}} = \pm B$ by simplicity.
+Orienting each resulting circle and transporting this identification along its strands by naturality therefore leaves the genuine ribbon cups and caps,
+at most with signs when their sides are exchanged.
+No freely chosen change of basis is being inserted as a coupon on a closed strand.
+
+Let $S$ denote the unnormalized Hopf-link matrix, where $0$ corresponds to $\mathbf{1}$.
+Then $S_{0i} = d_i$ and $S^2 = N^2(\delta_{i,j^*})_{ij}$.
+We denote by $M_i(Z)$ the endomorphism given by a zero-framed meridian colored by $i$ about the whole cable.
+Since this endomorphism acts on a simple object $j$ by $S_{ij}/d_j$, we have
+\[\Pi_Z = N^{-2}\sum_i d_i M_i(Z).\]
+The scalar identity follows by taking row zero of $S^2$, and then by naturality and semisimplicity.
+Reversing the meridian reindexes dual labels.
+The empty cable is included.
+For the closure, meridian and matrix conventions see~\cite[Fig.~3 and (1)]{hansen}.
+
+Let $l,t$ be the numbers of vertices with respectively two and zero outputs,
+and $b$ the first Betti number of the connected contraction multigraph.
+Counting its edges by outputs gives $b=1+l-t$.
+After expanding the $b$ meridians only coupon-free links remain.
+By Lemma~\ref{lem:colored-links} and the factors from \eqref{eq:inverse-pairing} the valuation is at least
+\begin{equation}\label{eq:contraction-bound}
+(2l-2b)\nu N = 2(t-1)\nu N.
+\end{equation}
+In particular the lower bound $-2\nu N$ is independent of the graph.
+
+If $t\geq 1$, the assertion follows from this estimate.
+In particular, this is the case for a tree since $t=l+1$.
+
+Suppose that $b\geq 1$.
+Cutting an edge whose removal leaves the graph connected, we obtain a diagram representing an endomorphism $T$ of one vector space.
+Here we retain the scalars attached to the vertices.
+The original contraction is $\operatorname{tr}(T)$.
+Closing $m$ copies cyclically gives a connected contraction of first Betti number $1+m(b-1)$ with $ml$ two-output and $mt$ zero-output vertices.
+Thus $\nu\operatorname{tr}(T^m)\geq -2\nu N$ independently of $m$, also when $b=1$.
+Let $\lambda_j$ be the distinct nonzero eigenvalues of $T$ and let $n_j$ be their multiplicities.
+By inverting the fixed Vandermonde matrix on consecutive powers,
+we see that $\nu(n_j\lambda_j^m)$ is bounded below independently of $m$ for each $j$.
+Therefore, $\nu\lambda_j \geq 0$, which proves the assertion in the connected case.
+The general case follows by taking the product over the connected components.
+\end{proof}
+
+
+
+
+
+\subsection{Lattices for a finite system}
+To pass from complete contractions to lattices, we use the following lemma.
+\begin{lemma}\label{lem:finite-lattice}
+Let $\Bbbk$ be a finite extension of $\mathbb{Q}_p$ with valuation ring $\mathcal{O}$ and let $V_i$ be finite-dimensional $\Bbbk$-vector spaces.
+Suppose that a finite tuple of tensors in tensor products of the $V_i$ and their duals has integral values under every complete contraction of copies of these tensors.
+Here we allow repetitions and pair only $V_i$ with $V_i^*$ for the same $i$.
+Then, after a finite extension, there exist full lattices in the $V_i$
+such that every tensor of the tuple belongs to the corresponding tensor lattice.
+\end{lemma}
+\begin{proof}
+We choose coordinates and put $G := \prod_i\operatorname{GL}(V_i)$ with its split $\mathcal{O}$-model.
+Let $x$ be the given tuple in the direct sum of the tensor spaces.
+
+We first show that every integral multilinear invariant is an $\mathcal{O}$-linear combination of contractions.
+To show this, we restrict each argument to a summand.
+By invariance under scalar matrices, the numbers of occurrences of $V_i$ and $V_i^*$ must agree for every $i$ in a nonzero restriction.
+For a space of rank $d$ occurring $n$ times with its dual,
+reordering and dualizing gives the commutant of $\operatorname{GL}_d$ on $(\Bbbk^d)^{\otimes n}$.
+In characteristic zero this is spanned by permutation operators $P_\sigma$ by Schur--Weyl duality.
+We show that every matrix in this span with entries in $\mathcal{O}$ is an $\mathcal{O}$-linear combination of the $P_\sigma$.
+
+It suffices to consider the permutations without a decreasing subsequence of length $d+1$.
+Suppose $\sigma$ has such a subsequence on positions $I$. Then
+\[P_\sigma\sum_{\tau\in \mathfrak{S}_I} \operatorname{sgn}(\tau)P_\tau = 0\]
+by antisymmetrization.
+Since every other term in this relation is lexicographically smaller than $\sigma$,
+by induction each permutation operator is an integral linear combination of the operators for the retained permutations.
+For a permutation $\sigma$ without such a subsequence, let $c_i$ be the maximum length of a decreasing subsequence ending there.
+These are letters between $1$ and $d$, and $\sigma$ is increasing on each color class.
+Consider the matrix entry with input multi-index $c = (c_1,\ldots,c_n)$ and output multi-index $b$ given by $b_{\sigma(i)} = c_i$.
+Its value on $P_\tau$ is one precisely if $\tau$ sends each color class onto its assigned target subset.
+The lexicographically first such permutation is $\sigma$.
+Hence, these entries on the retained permutations form an upper unitriangular integer matrix.
+Integral matrices in the span have integral coefficients by back-substitution.
+Taking the tensor product over all $i$ gives precisely the matching complete contractions.
+Spaces of rank zero may be discarded.
+
+Next, we show that $f(x)$ is integral for every invariant polynomial $f$ over $\mathcal{O}$.
+Note that we do not assume that the invariants are generated by contractions over $\mathcal{O}$.
+We may assume that $f$ is homogeneous.
+In characteristic zero, we polarize $f^m$ to the symmetric multilinear form with diagonal $f^m$.
+Its denominators divide multinomial coefficients of total degree $m\deg f$ with a fixed number of entries, the number of coordinates.
+Their valuations are $O(\log(m+1))$ by the digit-sum formula.
+Thus, by the multilinear case, we have $m\nu(f(x))\geq -O(\log(m+1))$.
+Therefore, $f(x)$ is integral.
+
+Let $Z$ be the schematic closure of the generic orbit in the affine tensor space over $\mathcal{O}$.
+It is $G$-stable: the defining ideal is stable on the generic fiber and $\mathcal{O}[G]\otimes_{\mathcal{O}} \mathcal{O}[Z]$ is torsion-free.
+If $Z$ had empty special fiber, the inverse of a uniformizer would be a regular invariant on $Z$.
+Power reductivity for split reductive group schemes lifts some positive power of this invariant to an integral invariant on the ambient space~\cite[Proposition~6 and Theorem~12]{franjou-kallen}.
+This contradicts the integrality just proved.
+
+Finally, the generic orbit contains a dense open subset of its closure.
+At a closed point of the special fiber, we choose a nonzero element of the uniformizer ideal whose principal open is contained in the generic orbit,
+and complete it to a system of parameters in the local domain of $Z$.
+A minimal prime over the other parameters avoids the first by the height theorem,
+and the quotient has dimension one by the principal ideal theorem.
+The dimension formula for this finite-type scheme over an excellent DVR gives a fraction field finite over $\Bbbk$,
+as the chosen point has finite residue degree.
+By normalizing this one-dimensional domain and localizing at a maximal ideal over the chosen point, we obtain an integral point.
+This point is generically $g\cdot x$ for some $g\in G$ after a further finite extension.
+Pulling back the coordinate lattices by $g$ gives the claim.
+\end{proof}
+
+By Lemmas~\ref{lem:full-contractions} and~\ref{lem:finite-lattice}, we obtain lattices for each finite tuple of the above tensors.
+To see this, we first adjoin the finitely many coordinates involved, so that the tuple is defined over a finite extension of $\mathbb{Q}_p$.
+We may then take the resulting lattices over the valuation ring of $\overline{\mathbb{Q}}_p$.
+
+
+We use the following convention on norms.
+By an \emph{additive norm}, we mean a function $r$ satisfying
+\begin{gather*}
+r(ax) = \nu(a)+r(x),\qquad r(x+y)\geq \min(r(x),r(y)), \\
+r(x) = +\infty\iff x = 0.
+\end{gather*}
+On a fixed finite-dimensional space,
+we require that the difference between $r$ and the minimum of the coordinate valuations in any basis be bounded.
+We say that a multilinear operation is \emph{integral} if the value of the output is at least the sum of the values of the inputs.
+A lattice basis defines an additive norm by taking the minimum of the coordinate valuations.
+More generally, a basis is called \emph{orthonormal} if the norm is given in this way.
+The \emph{projective tensor norm} $r_1\otimes_{\mathrm{pr}}r_2$ is the supremum,
+over expressions as a sum of pure tensors, of the minimum of the sums of factor values.
+In orthonormal bases it is simply the minimum coordinate valuation in their tensor basis.
+The quotient norm is the supremum over lifts; the dual norm is $r^\vee(\varphi) = \inf_{x\neq 0}(\nu\varphi(x)-r(x))$.
+
+
+\subsection{Simultaneous norms on morphism spaces}
+
+We now show that we can choose norms simultaneously on all the morphism spaces.
+It suffices to do this over an extension of the original valued field,
+since neither the dimensions nor the final inequality change under extension of scalars.
+\begin{lemma}\label{lem:all-norms}
+Suppose that for each finite subsystem over $\Bbbk=\overline{\mathbb{Q}}_p$,
+there exist bases in which the structural tensors, the trace pairing $P$ and $N^2P^{-1}$ are integral.
+Then there exist an algebraically closed,
+spherically complete valued extension $L$ of $\Bbbk$ with value group $\mathbb{R}$ and additive norms $r$ on all the morphism spaces over $L$
+such that the structural maps are integral and
+\begin{equation}\label{eq:central-trace-gap}
+0\leq r^\#-r\leq 2\nu N.
+\end{equation}
+Here $r^\#(x) = \inf_{0\neq y \colon Y \to X}(\nu\Tr(y\circ x)-r(y))$ for $0\neq x \colon X \to Y$.
+\end{lemma}
+\begin{proof}
+For each finite system, the two inequalities follow by applying the pairing and its scaled inverse in lattice bases.
+
+
+We first construct the field $L$.
+We exhaust the countable family of operations by an increasing sequence of finite systems.
+In particular, we include the compositions and tensor products needed to evaluate each fixed trivalent tree.
+Its basis morphisms are not part of the input tuple.
+Let $\mathcal{U}$ be a nonprincipal ultrafilter on the positive integers.
+Consider the map $\lambda \colon \Bbbk^{\mathbb{N}} \to [-\infty,+\infty] ;\; (x_j)_j \mapsto \lim_{\mathcal{U}}\nu(x_j)$ and put
+\[L := \{x\mid \lambda(x)>-\infty\}/\{x\mid \lambda(x) = +\infty\}.\]
+The numerator is a ring and the denominator an ideal.
+Every nonzero class has finite real valuation and is invertible by termwise inversion on a set in $\mathcal{U}$.
+Constant sequences embed $\Bbbk$ with its valuation, so the characteristic remains zero.
+Density of rational values gives the full real value group.
+A monic polynomial over $L$ lifts to a sequence of monic polynomials over $\Bbbk$.
+Their roots have valuations bounded below on a set in $\mathcal{U}$, by dominance of the leading term at smaller valuations.
+Factoring termwise therefore gives a full factorization over $L$.
+
+We show that $L$ is spherically complete.
+Since the valuation is real-valued, every nested family of closed balls has a countable cofinal subfamily.
+For a descending sequence of closed balls with centers $x_i$ and valuation bounds $t_i$, we choose representatives $x_{i,j}$.
+Let $m(j)\leq j$ be maximal such that $\nu(x_{i,j}-x_{h,j})\geq t_i-1/m(j)$ whenever $i\leq h\leq m(j)$.
+Then $m(j) \to_{\mathcal{U}}\infty$, and the class of $x_{m(j),j}$ lies in all the balls, being bounded already by the first one.
+Every finite-dimensional additive norm over $L$ therefore has an orthonormal basis: a subspace with an orthonormal basis is spherically complete coordinatewise,
+so a best approximation to a new vector exists by nested balls.
+Subtracting this best approximation and using the full value group, we obtain an additional basis vector of norm zero.
+Thus, the infimum defining a dual norm is attained and linear functionals on subspaces extend with the same dual norm.
+
+We next choose bases for the morphism spaces.
+For each finite system and each triple of simple objects $a,b,c$, including the unit object,
+we take a lattice basis $u_i\colon c \to ab$ of $T_{ab}^c := \Hom_{\mathcal{K}}(c,ab)$.
+The composition-dual projections $p_i\colon ab \to c$, determined by $p_i \circ u_j = \delta_{ij}\id_c$,
+have values at least $\nu d_c-2\nu N$ by the finite version of \eqref{eq:central-trace-gap}.
+Hence, the entries of all associativity, braiding and unit constraint matrices and their inverses in these varying bases have uniformly bounded denominators: each is a composite of a fixed number of trivalent inclusions,
+projections and integral structural operations.
+Each identity $\id_a$ has norm zero by integrality and superadditivity under composition.
+The coefficients of the cups and caps in their one-dimensional Hom spaces are likewise bounded: each coevaluation followed by the corresponding opposite evaluation gives $d_a\neq 0$ on the label $a$.
+
+
+We show that taking the limits of the structure constants does not change the fusion category.
+We regard the associativity isomorphisms, the braidings, the two unit constraints,
+their inverses and the chosen coevaluations and evaluations on simple objects as a point of an affine space on
+which $\prod_{a,b,c}\operatorname{GL}(T_{ab}^c)$ acts.
+Here we omit the zero spaces.
+Its orbit over $\Bbbk$ is closed.
+Note that coherence, invertibility and both duality triangles are polynomial conditions.
+They persist on the closure, so every point is again a rigid braided fusion structure.
+Its stabilizer consists of braided tensor structures on the identity additive functor preserving the displayed dualities,
+with unit comparison fixed.
+There are only finitely many classes up to tensor isomorphism by \cite[Theorem~2.31]{eno-fusion}.
+Within a class, changes of identification on simples are scalars $z_a$ with $z_1=1$, acting on the trivalent spaces by $z_a z_b/z_c$.
+Preserving the nonzero cups and caps imposes exactly $z_a z_{a^*} = 1$.
+For an element in the kernel, $z_a^m$ is the scalar of each simple constituent of $a^m$.
+Since there are only finitely many simple objects up to isomorphism, 
+the same constituent occurs for two different powers with bounded exponents.
+Hence, the order of each scalar is bounded.
+Thus, the dimension of the stabilizer is constant on the closure, so there is no proper boundary orbit.
+
+The limiting structural tuple lies in this orbit over $L$: all defining polynomials vanish termwise,
+and the surjective orbit map onto its closed image stays surjective after base change, with $L$ algebraically closed.
+The twist scalars are unchanged and the tuple includes the evaluations and coevaluations on simple objects.
+The resulting equivalence is ribbon.
+No estimate on this fixed equivalence is needed.
+
+Finally, we construct the norms on the morphism spaces.
+On each fixed Hom space, we use the matrix units obtained by composing the inclusions and projections along a fixed binary tree.
+The norms of these basis vectors and their trace-duals are bounded below independently of the subsequent finite systems,
+with a constant allowed to depend on the word: there are only finitely many trivalent steps for that word and division by a simple dimension for the dual trace basis.
+Consequently, both changes of coordinates between this tree basis and a lattice basis have entries bounded below in valuation.
+One direction follows from the norms of the tree vectors; the other uses the integral trace against the trace-dual tree vectors.
+The limiting matrices are inverse over $L$.
+In that limiting lattice basis take the minimum of the coordinate valuations.
+
+The limiting trivalent data determine each fixed operation in tree coordinates by finite composition.
+Separately, let $C_W$ take tree coordinates to lattice coordinates on a Hom space $W$.
+For each operation $A$ we have, both before and after passage to the limit,
+\[A^{\mathrm{lat}} = \left(\bigotimes_{\mathrm{outputs}}C_W\right)A^{\mathrm{tree}} \left(\bigotimes_{\mathrm{inputs}}C_W^{-1}\right).\]
+Since the entries on the left-hand side are eventually integral, they are integral in the limit.
+By transporting this system along the fixed ribbon equivalence to $\mathcal{K}$ over $L$,
+we obtain \eqref{eq:central-trace-gap} for all words.
+For a map $f = (f_{ij})$ between finite direct sums of words, we put $r(f) := \min_{i,j}r(f_{ij})$.
+\end{proof}
+
+
+
+
+
+
+
+
+
+\section{Norms after forgetting the central structure}\label{sec:all-maps}
+
+
+\subsection{Coordinate norms and tensor powers}
+In this section, let $C$ be the representation category of a finite-dimensional semisimple Hopf algebra over $L$.
+Let $\mathcal{K}$ be a braided fusion category and let $F \colon \mathcal{K} \to C$ be a dominant spherical central functor.
+Recall that a central functor gives isomorphisms $c_{X,Y} \colon F(X)Y \to YF(X)$ natural in $Y$ for all morphisms in $C$,
+where $c_{X,F(Z)}$ is induced by the braiding of $\mathcal{K}$.
+The dominance of $F$ means that every object of $C$ is a direct summand of $F(X)$ for some $X$.
+
+In what follows, we also allow finite direct sums of words in $\mathcal{K}$.
+For each such $X$, we consider $FX$ together with the choice of $X$.
+For $FX,FY$, we use the whole space $\Hom_C(FX,FY)$, not only the image of $F$.
+For a norm $s$ on these spaces and $0\neq f \colon FX \to FY$, put
+\[s^\#(f) := \inf_{0\neq g\in \Hom_C(FY,FX)} \bigl(\nu\Tr(g\circ f)-s(g)\bigr).\]
+We omit structural isomorphisms and use the ordinary trace.
+
+We show that norms satisfying the following conditions give rise to norms on the morphism spaces in $C$.
+\begin{lemma}\label{lem:all-maps}
+Suppose that we are given additive norms $r$ on the morphism spaces between words in $\mathcal{K}$.
+We extend them to finite direct sums by $r((f_{ij})) := \min_{i,j}r(f_{ij})$.
+Suppose that the following conditions are satisfied:
+\begin{itemize}
+    \item The identities, the structural isomorphisms and their inverses, the coevaluations and the evaluations are integral.
+    \item The norms are superadditive with respect to composition and tensor product.
+    \item $0\leq r^\#-r\leq c_0<\infty$ uniformly.
+\end{itemize}
+Then there exist additive non-Archimedean norms $s$ on the spaces $\Hom_C(FX,FY)$ such that
+\begin{equation}\label{eq:norm-estimates}
+\begin{gathered}
+    s(F(a))\geq r(a),\qquad s(g\circ f)\geq s(g)+s(f), \\
+    s(f \otimes h) = s(f)+s(h),\qquad s(\id_{\mathbf{1}}) = 0, \\
+    0\leq s^\#-s\leq c<\infty\quad\text{uniformly on nonzero maps}.
+\end{gathered}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Note that we do not need an explicit bound for $c$.
+The equality for tensor products concerns two individual maps.
+It does not mean that the norm of a sum is given by the projective tensor norm.
+
+For a word $W$ and a simple object $i$,
+we take an $r$-orthonormal basis of columns $u\colon i\to W$ and the composition-dual rows $p_u\colon W\to i$.
+Then $\sum_u u\circ p_u = \id_W$, where the sum is taken over all labels and columns.
+Since $r^\#(p_u) = \nu d_i$, where $d_i = \dim F(i)$, the rows have $r$-values bounded below independently of $W$.
+For direct sums we combine these decompositions.
+We fix a basis of each of the finitely many spaces $\Hom_C(F(i),F(j))$.
+For a morphism $f$, let $b(f)$ denote the minimum of the coordinate valuations of the blocks $F(p_{u'})\circ f\circ F(u)$, where $b(0) = +\infty$.
+We define $b^\#$ in the same way as $s^\#$.
+We claim that there exists a constant $C_0\geq 0$ independent of the words such that
+\begin{align*}
+b(g\circ f)    &\geq b(g)+b(f)-C_0, & b(F(a))         &\geq r(a)-C_0, \\
+b(f \otimes h) &\geq b(f)+b(h)-C_0, & |b^\#(f)-b(f)| &\leq C_0 \quad(f\neq 0).
+\end{align*}
+For the first inequality, note that composition involves only finitely many fixed operations on blocks.
+By the ultrametric inequality, the bound is independent of the number of summands.
+For a morphism $F(a)$, the corresponding blocks of $a$ are scalar maps between simple objects.
+Thus, the second inequality follows from the estimates for the columns and rows.
+The trace pairing in these coordinates is a direct sum over opposite blocks of fixed perfect trace pairings for $F(i),F(j)$ with $i,j$ simple in $\mathcal{K}$.
+One opposite block suffices to test a minimizing entry by its fixed dual coordinate.
+Finally, we tensor the decompositions of $W,W'$ and decompose each $ij$ using fixed bases of the spaces $\Hom_{\mathcal{K}}(k,ij)$ for simple $k$.
+All inclusions and projections have $r$-values bounded below uniformly.
+Thus, both changes of coordinates to and from the chosen decomposition of $WW'$ have coefficients of uniformly bounded denominator,
+by composing the projections and inclusions.
+In the tensor product decomposition only finitely many block operations occur.
+Therefore, the remaining estimate also holds.
+
+
+We now define the norms $s$.
+For a morphism $f$, we denote by $f^{\otimes m}$ its ordered tensor power and put
+\[s(f) := \lim_{m \to \infty} \frac{b(f^{\otimes m})}{m}.\]
+If $f\neq 0$, the limit exists by superadditivity after subtracting $C_0$.
+It is finite.
+Indeed, for any morphism $g$ in the opposite direction with nonzero trace pairing, we have
+\[b(f^{\otimes m})+b(g^{\otimes m}) \leq m\nu\Tr(g\circ f)+C_0.\]
+Taking the limits, we have $s(f)+s(g)\leq \nu\Tr(g\circ f)$.
+Since $s(g)\geq b(g)-C_0$, by taking the infimum over $g$, we obtain $b-C_0\leq s\leq b^\#+C_0$ uniformly.
+Homogeneity, $s(\id_{\mathbf{1}}) = 0$, the inequality for $F(a)$ and superadditivity with respect to composition follow by taking tensor powers.
+Moreover, taking a subsequence, we have $s(f^{\otimes l}) = l s(f)$.
+
+Next, we show how to change the order of the factors.
+Note that the half-braiding need not be natural in the first variable for arbitrary morphisms in $C$.
+We denote by $\widetilde{\coev}_X \colon \mathbf{1} \to X^*X$ the right coevaluation.
+We use the duality isomorphism
+\[\Hom_C(FX,FY) \longrightarrow \Hom_C(\mathbf{1},F(X^*Y)) ;\; f \longmapsto \widehat f := (\id_{X^*}\otimes f)\circ \widetilde{\coev}_X,\]
+where we omit $F$ on the structural maps.
+For $g\colon FZ\to FT$, by naturality in the second variable, we have
+\[\widehat{f \otimes g} = (\id_{Z^*} \otimes c_{T,F(X^*Y)})\circ (\widehat g \otimes \widehat f) = (\id_{Z^*} \otimes \widehat f\otimes \id_T)\circ \widehat g.\]
+For $u \colon \mathbf{1} \to FU$ and $v \colon \mathbf{1} \to FV$ we likewise have $c_{U,FV}\circ (u\otimes v) = v\otimes u$.
+Thus a braid in $\mathcal{K}$, after applying $F$,
+carries $\widehat{f_1\otimes \cdots\otimes f_m}$ to the tensor product of the $\widehat f_i$ in any prescribed order.
+The braid and its inverse have nonnegative $r$-values.
+By the coordinate estimates, the above duality isomorphism on the whole product,
+its inverse and composition with the braid each change $b$ by at most a fixed constant.
+Reordering therefore changes $b$ by only $O(1)$, independently of the length of the braid.
+
+Applying the definition of $b^\#$ to tensor products of morphisms in the opposite direction, we have
+\[b(f \otimes h)\leq b^\#(f \otimes h)+C_0 \leq b^\#(f)+b^\#(h)+2C_0\leq b(f)+b(h)+4C_0.\]
+Thus $b(f\otimes h) = b(f)+b(h)+O(1)$ for nonzero maps.
+Since $b(f^{\otimes j}) = j s(f)+O(1)$ uniformly, grouping factors in $(f\otimes h)^{\otimes m}$ and dividing by $m$ gives tensor additivity.
+Likewise, every term in $(f+g)^{\otimes m}$ with $j$ copies of $f$ has value $j s(f)+(m-j)s(g)+O(1)$ under $b$, uniformly in $j,m$.
+This proves the ultrametric inequality for $s$.
+Since the inclusions and projections for direct sums are integral, we have $s((f_{ij})) = \min_{i,j}s(f_{ij})$.
+The duality isomorphisms and the braids are isometries.
+By the trace inequality, $s^\#\geq s$.
+The other bound in \eqref{eq:norm-estimates} follows from the uniform bounds on $s-b$ and $b^\#-b$.
+\end{proof}
+
+\subsection{Lifting a scalar endomorphism}\label{sec:flag-lift}
+In this subsection, we retain the assumptions of Lemma~\ref{lem:all-maps} and fix norms $s$ as in that lemma.
+We write $C = \Rep(H)$.
+For simplicity, we write $X$ for $FX$ and call it a word, retaining the choice of the direct sum of tensor products in $\mathcal{K}$.
+Thus, for a word $Z$, the map $c_{Z,W} \colon ZW \to WZ$ is natural in $W$ for arbitrary morphisms in $C$.
+
+We prove the following lemma.
+Note that the object $B$ in the lemma need not be a word.
+\begin{lemma}\label{lem:trace-lift}
+Let $q \colon P \to B\neq 0$ be an epimorphism in $C$ from a word $P$.
+Put
+\begin{gather*}
+K := \Ker q,\quad S := \Image (q^*)\subset P^*,\quad X := PP^*, \\
+T := \{z\in PS \mid (q\otimes \id_{P^*})(z) = a(\id_B\otimes q^*)(\coev_B(1)) \text{ for some }a\in L\}.
+\end{gather*}
+Since $B\neq 0$ and $q^*$ is injective, $a$ is uniquely determined by $z$. We put $\ell(z) := a$.
+Thus, $T$ is a subobject in $C$ and $\ell \colon T \to \mathbf{1}$ is a morphism in $C$.
+Then for any $\epsilon>0$, there exist a word $Y$ and a morphism $t\colon Y\to X$ with image contained in $T$ such that
+\begin{equation}\label{eq:scalar-lift}
+s(\ell\circ \bar t)<s(t)+\epsilon.
+\end{equation}
+Here $\bar t\colon Y \to T$ is the map induced by $t$.
+Note that $s(t)$ is computed in $\Hom_C(Y,X)$, not on maps into $T$.
+\end{lemma}
+\begin{proof}
+Suppose that \eqref{eq:scalar-lift} fails.
+Then there exists $\delta>0$ such that $s(\ell\circ \bar t)\geq s(t)+\delta$ for all such maps.
+By applying $\ell$ to $n$ factors and using a single projection,
+we will obtain a lower bound $n\delta-c$ for a difference of determinant norms divided by the dimension.
+On the other hand, by comparing two orders of restriction and passage to quotients,
+we will obtain an upper bound tending to zero for fixed $n$.
+
+We first give two estimates which are independent of the words.
+Let $u \colon G \to H_{\mathrm{reg}}$ be an epimorphism from a word $G$ to the left regular module and let $i$ be a section of $u$.
+For a word $W$ and $x\in W$, consider the map $f_x\colon H_{\mathrm{reg}} \to W;\; h\mapsto hx$.
+We define a norm on the underlying vector space of $W$ by $\alpha_W(x) := s(f_x\circ u)$.
+Then $\alpha_V(f(x))\geq \alpha_U(x)+s(f)$ for $f\colon U\to V$.
+For any words $U,V$, we have
+\begin{equation}\label{eq:tensor-comparison}
+|\alpha_{UV}-\alpha_U \otimes_{\mathrm{pr}}\alpha_V|\leq C_0
+\end{equation}
+pointwise off zero, with $C_0$ independent of $U,V$.
+The lower bound follows on pure tensors from the fixed map $(i\otimes i)\circ \Delta\circ u$, then on sums by the projective tensor norm.
+For the upper bound, let $R_z\colon H \to H ;\; h \mapsto hz$ be right multiplication by $z\in H$ and put $\lambda(z) := \Tr_H(R_z)$.
+By the nondegeneracy of the trace pairing, there exists a $C$-map $D\colon GG\to G$ such that $\Tr_G(D\circ f_w\circ u) = (\lambda\otimes \lambda)((u\otimes u)w)$ for every $w\in GG$.
+For $\varphi\in U^*$, we write $\varphi(x) = \Tr_G(g\circ f_x\circ u) = \lambda(u(g(x)))$ with $g\colon U\to G$ of $s$-value at least $\alpha_U^\vee(\varphi)-c$.
+To do this, we extend the functional
+\[\{f_x\circ u\mid x\in U\} \longrightarrow L ;\; f_x\circ u \longmapsto \varphi(x)\]
+to $\Hom_C(G,U)$ without changing its dual norm,
+as in the proof of Lemma~\ref{lem:all-norms}, and use $s^\#-s\leq c$ in \eqref{eq:norm-estimates}.
+Similarly, we take $h\colon V\to G$ for $\psi\in V^*$.
+Then $(\varphi\otimes \psi)(w) = \Tr_G(D\circ (g\otimes h)\circ f_w\circ u)$.
+The trace inequality and duality of projective norms in finite dimension give the upper bound,
+as one sees by testing on dual orthonormal bases.
+
+We next show that for every subobject $U$ of a word $W$ in $C$, there exists an idempotent $e\in \End_C(W)$ with image $U$ and $s(e)\geq -c$.
+For each simple object $J$, we take an epimorphism $u_J\colon G_J \to J$ from a word $G_J$.
+In the subspace of $\Hom_C(G_J,W)$ consisting of $x\circ u_J$ with $x \colon J \to U\subset W$,
+we take an orthonormal basis $x_a\circ u_J$ for the restriction of $s$.
+By the same argument with the trace pairing, we extend the coordinate rows to $p_a\colon W \to G_J$ with $s(p_a)\geq -c$.
+Schur's lemma gives $u_J\circ p_a\circ x_b = \delta_{ab}\id_J/\dim J$ for columns of the same type, and zero across different types.
+Thus, $\sum_{J,a}(\dim J)(x_a\circ u_J\circ p_a)$ is the required projection.
+
+Let $U,V$ be words and let $x\in UT^nV\subset UX^nV$.
+We claim that applying $\ell^{\otimes n}$ to the middle factors increases $\alpha$ by at least $n\delta$.
+By duality, we move all the factors in the target of $f_x\circ u$ except one $X$ to the source.
+We then apply the assumed inequality and the inverse of the duality isomorphism.
+Repeating this procedure, we obtain the claim.
+
+
+We now compare two filtrations.
+Let $W$ be a finite-dimensional vector space with a norm $\gamma$.
+We give $\det W = \bigwedge^{\dim W}W$ the norm for which the exterior product of an orthonormal basis has value zero.
+This is well defined, since the determinant of a change of orthonormal basis has valuation zero.
+We write $v(\gamma)$ for the value of a fixed nonzero vector in $\det W$, or $v(W)$ if $\gamma$ is understood.
+In an exact sequence $0 \to U \to W \to W/U \to 0$, we use compatible vectors under $\det W \cong \det U\otimes \det(W/U)$.
+Extending an orthonormal basis of $U$ shows $v(W) = v(U)+v(W/U)$ for the restriction and quotient norms.
+In particular, for $\gamma\geq \gamma'$ the difference $v(\gamma)-v(\gamma')$ is nonnegative and cannot increase on restriction or passage to a quotient.
+For subspaces $A,B'$ of a normed space $W$ put
+\[\Theta := v(A+B')+v(A\cap B')-v(A)-v(B')\geq 0.\]
+Indeed, $\Theta$ is the difference between the determinant values for the restriction norm on $A+B'$ and the quotient norm induced by addition $A\oplus B'\to A+B'$,
+in that order.
+The kernel is the diagonal copy of the intersection up to a sign.
+Consider the two filtrations $0 \subset A \subset W$ and $0 \subset B' \subset W$.
+We first form the successive quotients for one filtration and then those of the other filtration induced on each of them.
+With compatible reference vectors, changing from $A$ first to $B'$ first gives the following changes in the determinant norms:
+\[\begin{array}{c@{\quad}c@{\quad}c@{\quad}c}
+    A\cap B' & A/(A\cap B') & B'/(A\cap B') & W/(A+B') \\ \hline
+    0        & +\Theta     & -\Theta    & 0
+\end{array}
+\]
+The second entry is $[v(A+B')-v(B')]-[v(A)-v(A\cap B')]$.
+
+Let $n\geq 1$ and put $\Xi := \bigoplus_{0\leq j<n}X^j$.
+We filter $\Xi$ by partial sums and refine each step $X^j$ by $T^j \subset X^j$.
+For $m\geq 1$, we consider the following tensor product:
+\[P_1\cdots P_m\ \big|\ (P_m^*\Xi_m)\cdots(P_1^*\Xi_1),\]
+where subscripts denote copies.
+We compare $\alpha$ with the projective tensor product of the two norms $\alpha$ on the factors to the left and right of the bar.
+For $i=1,\ldots,m$ in order, we use the filtration on $\Xi_i$, then those given by $K_i\subset P_i$ and $S_i\subset P_i^*$, in either order.
+The successive subquotients are tensor products of the respective subquotients of the factors.
+We give them the induced norms.
+For the product norm,
+using the two filtrations in either order gives the same norm: restriction and passage to a quotient on one factor commute with projective tensor products by adapted bases.
+
+For a nonzero subquotient $W$ with norms $\gamma_W,\gamma_W'$ induced by $\alpha$ and the product norm, respectively, put
+\[D(W) := \frac{v(\gamma_W)-v(\gamma_W')}{\dim W}.\]
+By \eqref{eq:tensor-comparison}, we have $|D(W)|\leq C_0$.
+By additivity, at each refinement,
+the mean of $D$ on the resulting subquotients weighted by their relative dimensions is equal to the value before refinement.
+Let $W_0$ be the entire tensor product.
+For $i=1,\ldots,m$, we refine $W_{i-1}$ as above.
+On each resulting nonzero subquotient, we take the larger of the two values of $D$ for the two orders of the $K_i,S_i$ filtrations.
+On the part corresponding to $T^j$ in $\Xi_i$,
+the table shows that the sum weighted by dimensions increases by $\Theta$: the positive change is retained and the negative one discarded.
+The mean on this part thus increases by $\theta_{i,j}$,
+where $\theta_{i,j}$ is $\Theta$ for the norm induced by $\alpha$ divided by the dimension of that part.
+All other contributions are nonnegative.
+Thus, we can take a subquotient $W_i$ and an order for which $D(W_i)$ is at least the new mean.
+Then
+\[D(W_i)-D(W_{i-1})\geq \sum_{0\leq j<n}\frac{(\dim T)^j}{\dim\Xi}\theta_{i,j}.\]
+Since $D(W_m)-D(W_0)\leq 2C_0$, summing gives an index $i$ for which, with the same preceding choices of subquotients for all $j$,
+\begin{equation}\label{eq:flag-bound}
+\sum_{0\leq j<n}(\dim T)^j\theta_{i,j} \leq 2C_0\dim\Xi/m.
+\end{equation}
+
+
+We fix such an $i$.
+Put $Z := P_{i+1}\cdots P_m(P_m^*\Xi_m)\cdots(P_{i+1}^*\Xi_{i+1})$, where $Z=\mathbf{1}$ if $i=m$.
+We move $Z$ to the far right by $c_{Z,-}$.
+This is an isometry preserving the filtrations used through step $i$, by naturality in the second variable.
+We retain only the choices through step $i-1$.
+We write $\mathsf{L},\mathsf{R}$ for the corresponding subquotients to the left of $P_i$ and to the right of $\Xi_i$, excluding $Z$.
+We use the induced norm on $\mathsf{L}(-)\mathsf{R} Z$ with a variable middle factor.
+Maps of the middle factor preserve the subspaces defining the preceding subquotients.
+We may use each summand of $\Xi$ separately since its inclusion and projection are integral.
+
+For $0\leq j\leq n$, we give $D_j := \mathsf{L}(T^j)\mathsf{R} Z$ the restriction $\alpha_j$ of the norm on $\mathsf{L}(X^j)\mathsf{R} Z$.
+For $0\leq j<n$, put $A := \mathsf{L}(KP^*T^j)\mathsf{R} Z$ and $B' := \mathsf{L}(PST^j)\mathsf{R} Z$ in $\mathsf{L}(PP^*T^j)\mathsf{R} Z$.
+For these two subspaces $\Theta_j = (\dim P)^2\dim(D_j)\theta_{i,j}$.
+Let $h\colon D_j \to A+B'$ be the map given by inserting $\coev_P$.
+This map is integral with respect to the ambient norm.
+In any decomposition $h(v) = a+b'$ in these two spaces,
+applying $q$ shows $b'\in D_{j+1}$ and $p_j b'=v$, where $p_j$ contracts the first $T$ by $\ell$.
+Let $\beta$ be the quotient norm induced by addition onto $A+B'$, and write $h^*\beta = \beta\circ h$.
+The quotient norm $(p_j)_*\alpha_{j+1}$ on $D_j$ thus satisfies $(p_j)_*\alpha_{j+1}\geq h^*\beta$.
+Moreover,
+\[v(\alpha_j)-v(\min(\alpha_j,h^*\beta))\leq \Theta_j.\]
+Restriction along $h$ cannot increase the determinant difference, and for norms $a,b\leq g$ one has $v(a)-v(\min(a,b))\leq v(g)-v(b)$ by the diagonal in $(V,a)\oplus (V,b)$: the quotient by the diagonal,
+identified with $V$ by the map $V\oplus V \to V;\; (x,y)\mapsto x-y$, has norm at most $g$.
+
+We pass to the successive quotients down to $D_0$.
+Since the determinant differences cannot increase, for $\pi := p_0\circ \cdots\circ p_{n-1}$
+we have $v(\pi_*\alpha_n)\geq v(\alpha_0)-\sum_{j=0}^{n-1}\Theta_j$.
+On the other hand, we have $\alpha_0(\pi v)\geq \alpha_n(v)+n\delta-c$.
+To see this, note that the successive restrictions and quotients on the outer factors give a single subquotient with its quotient norm: for a subspace of a quotient,
+taking its inverse image does not change the sets of representatives of its vectors.
+Thus, for $v\in D_n$, we may choose a representative of value $\alpha_n(v)$ with middle factor $X^n$.
+We apply a single projection of $X^n$ onto $T^n$ of $s$-value at least $-c$.
+It preserves both subspaces defining the subquotient and induces the identity on $D_n$.
+The resulting representative has middle factor $T^n$, so the estimate for $\ell^{\otimes n}$ applies.
+Therefore,
+\[n\delta-c\leq \frac{\sum_j\Theta_j}{\dim D_0} \leq (\dim P)^2\,2C_0\dim\Xi/m.\]
+Taking $n$ such that $n\delta>c$ and letting $m$ tend to infinity, we obtain a contradiction.
+This proves \eqref{eq:scalar-lift}.
+\end{proof}
+
+
+
+
+
+
+\section{A trace calculation and divisibility}\label{sec:trace-final}
+\subsection{The product category and a partial trace}
+In this section, we return to the original Hopf algebra $H$ over the field constructed in Lemma~\ref{lem:all-norms}.
+Put $C := \Rep(H)$ and $\mathcal{K} := Z(C)$. We denote by $F \colon \mathcal{K} \to C$ the forgetful functor.
+We apply Lemma~\ref{lem:all-maps} to the following categories:
+\[E := C \boxtimes C^{\mathrm{op} \otimes} \simeq \Rep(H \otimes H^{\mathrm{cop}}),\qquad \mathcal{L} := \mathcal{K} \boxtimes \mathcal{K}^{\mathrm{op} \otimes}.\]
+Here we reverse only the order of the tensor product and not the arrows.
+For the equivalence of the second factor with the representation category of $H^{\mathrm{cop}}$,
+we use the ordinary flip as the tensor constraint.
+Consider the functor $\mathcal{L}\to E$ which forgets the central structures on both factors.
+The half-braiding in the second factor is the inverse of the original half-braiding, with the tensor order reversed.
+This central functor is dominant since the restriction of the regular module of $D(H)$ contains $H$ as a direct summand and the same argument applies to both factors.
+
+For words of different lengths, we insert copies of the unit object.
+Since the unit isomorphisms are integral in both directions, this does not change the norms.
+On the Hom spaces of words of pairs in $\mathcal{L}$,
+we use the projective tensor product $r_{\mathcal{L}}$ of the two norms $r$ of \eqref{eq:central-trace-gap}, reversing the second word.
+The structural bounds and superadditivity for composition and tensoring hold first on elementary tensors and
+then on sums by the projective norm.
+The trace pairing and its inverse tensor are external products, so $0\leq r_{\mathcal{L}}^\#-r_{\mathcal{L}}\leq 4\nu N$.
+By a word in $E$ we mean the image of a specified finite direct sum of tensor products of simple objects in $\mathcal{L}$.
+Thus, \eqref{eq:norm-estimates} gives norms $s_E$ on all $E$-maps between words.
+In particular,
+\begin{equation}\label{eq:product-norms}
+s_E(F(a)\boxtimes F(b)) \geq r(a)+r(b),\qquad s_E(f \otimes g) = s_E(f)+s_E(g).
+\end{equation}
+We do not need to identify the norms after applying the forgetful functor with projective tensor norms.
+We may apply \eqref{eq:scalar-lift} with $E$ in place of $C$.
+
+We now prove the following proposition.
+\begin{proposition}[A bound for the partial trace]\label{prop:bounded-iterate}
+Let $X$ be a word in $E$ and let $B$ be a nonzero object of $E$.
+For a morphism $L\colon XB\to B$ in $E$, put $L_{[0]} := \id_B$ and $L_{[j+1]} := L\circ (\id_X \otimes L_{[j]}) \colon X^{j+1}B \to B$.
+Let $W$ be a word and let $p\colon W\to B$ and $i\colon B\to W$ be morphisms such that $p \circ i = \id_B$.
+Then, for every $m\geq 1$, we have
+\begin{equation}\label{eq:partial-trace}
+m\,s_E(\ptr_B L) \geq s_E(A_m),\qquad A_m := i\circ L_{[m]}\circ (\id_{X^m} \otimes p).
+\end{equation}
+Here $\widetilde{\ev}_B \colon BB^*\to \mathbf{1}$ denotes the right evaluation and
+\[\ptr_B L = \widetilde{\ev}_B\circ (L\otimes \id_{B^*})\circ (\id_X\otimes \coev_B) \colon X \to \mathbf{1}.\]
+\end{proposition}
+\begin{proof}
+Let $m$ be fixed.
+If $A_m\neq 0$, we take $\lambda\neq 0$ such that $\nu\lambda = s_E(A_m)/m$.
+If $A_m=0$, we take any nonzero $\lambda$.
+Put
+\[P := \bigoplus_{j=0}^{m-1}X^j W,\qquad q_j := \lambda^{-j}L_{[j]}\circ (\id_{X^j}\otimes p) \colon X^jW \longrightarrow B.\]
+Since $q_0=p$, the map $q := (q_0,\ldots,q_{m-1}) \colon P \to B$ is surjective.
+We define $M\colon XP\to P$ as follows.
+For $0\leq j<m-1$, the restriction to the $j$-th summand is $\lambda$ times the identity map to the $(j+1)$-st summand.
+On the last summand, we take $\lambda^{-(m-1)}A_m$ with image in the summand indexed by $0$.
+Then $q\circ M = L\circ (\id_X\otimes q)$ and $s_E(M)\geq \nu\lambda$.
+
+By \eqref{eq:scalar-lift}, for any $\epsilon>0$ there are a word $Y$,
+a map $t_0\colon Y \to PB^*$ and a nonzero $a \colon Y \to \mathbf{1}$ such that
+\[t = (\id_P \otimes q^*)\circ t_0,\qquad (q\otimes \id_{B^*})\circ t_0 = \coev_B\circ a,\qquad s_E(t)>s_E(a)-\epsilon.\]
+By the naturality of the evaluation and the two identities involving $q$, we have
+\begin{align*}
+\widetilde{\ev}_P\circ (M\otimes \id_{P^*})\circ (\id_X \otimes t) &= \widetilde{\ev}_B\circ ((q\circ M)\otimes \id_{B^*})\circ (\id_X \otimes t_0) \\
+                                                                   &= (\ptr_B L) \otimes a.
+\end{align*}
+Note that we do not use the braiding here.
+We apply the norm only to morphisms between words and, in particular, not to $q$ or $t_0$.
+Thus, by \eqref{eq:product-norms}, we have
+\[s_E(\ptr_B L)+s_E(a) \geq s_E(M)+s_E(t)>\nu\lambda+s_E(a)-\epsilon.\]
+Letting $\epsilon$ tend to zero, we obtain the desired inequality if $A_m\neq 0$.
+If $A_m=0$, we may take $\nu\lambda$ arbitrarily large, and hence the partial trace is zero.
+\end{proof}
+
+In particular, if $s_E(A_m)$ is bounded below independently of $m$, then \eqref{eq:partial-trace} gives $s_E(\ptr_B L)\geq 0$.
+
+
+
+\subsection{The diagonal object}
+We regard $C$ as a left $E$-module category by $(A\boxtimes A')\cdot Z = AZA'$.
+We define the \emph{diagonal object} $B$ as follows:
+\[B := \bigoplus_{J\in \operatorname{Irr}C}J \boxtimes J^*, \qquad d_B = N.\]
+Let $\beta \colon B\cdot\mathbf{1} \to \mathbf{1}$ be the sum of the right evaluations.
+For each $R\in E$ the map
+\[\Hom_E(R,B) \longrightarrow \Hom_C(R\cdot\mathbf{1},\mathbf{1}) ;\; g \longmapsto \beta\circ(g\cdot\mathbf{1})\]
+is an isomorphism.
+It suffices to check this for each simple object $R$, in which case the assertion is immediate.
+For $U\in C$, put $X_U := U^*\boxtimes U$.
+We define $L_U \colon X_U B \to B$ by
+\[\beta\circ (L_U\cdot\mathbf{1}) = \ev_U\circ (\id_{U^*} \otimes \beta\otimes \id_U) \colon U^*(B\cdot\mathbf{1})U \to \mathbf{1}.\]
+Then $X_U^m = X_{U^m}$ and $(L_U)_{[m]} = L_{U^m}$.
+This follows by evaluating the iterate against $\beta$, which gives the nested evaluation for $U^m$.
+Note that we use the opposite tensor order here.
+
+We apply Proposition~\ref{prop:bounded-iterate} to this morphism.
+\begin{lemma}\label{lem:diagonal-bounded}
+    Let $V$ be a word in $\mathcal{K}$ and put $U := FV$.
+    Then $s_E(\ptr_B L_U)\geq 0$.
+\end{lemma}
+\begin{proof}
+Let $p\colon W\to B$ be an epimorphism from a word $W$ and let $i$ be a section of $p$.
+For each simple object $Y$, we take an $r$-orthonormal basis of columns $b\colon Y\to V^m$ and the composition-dual rows $p_b$.
+Since $r^\#(p_b) = \nu d_Y$, \eqref{eq:central-trace-gap} gives a uniform lower bound on $r(p_b)$.
+Moreover, by duality using the evaluations and coevaluations, we have $r(b^*) = r(b)$.
+We claim that
+\begin{equation}\label{eq:simple-resolution}
+L_{U^m} = \sum_{Y,b} L_{FY}\circ \big((F(b)^*\boxtimes F(p_b))\otimes \id_B\big).
+\end{equation}
+To see this, apply the above isomorphism with $R=X_{U^m}B$ to both sides of \eqref{eq:simple-resolution}.
+On the right-hand side, this inserts $\sum_{Y,b}F(b)\circ F(p_b) = \id_{U^m}$ in the evaluation of $U^m$.
+Thus, we have
+\[A_m = \sum_{Y,b}i\circ L_{FY}\circ (\id_{X_{FY}} \otimes p)\circ \big((F(b)^*\boxtimes F(p_b))\otimes \id_W\big).\]
+The maps $i\circ L_{FY}\circ (\id_{X_{FY}} \otimes p) \colon X_{FY}W \to W$ form a fixed finite list.
+By \eqref{eq:product-norms} the maps $(F(b)^*\boxtimes F(p_b))\otimes \id_W \colon X_{U^m}W \to X_{FY}W$ have $s_E$-values at least $r(b^*)+r(p_b)\geq \nu d_Y-2\nu N$.
+Therefore, by superadditivity for composition and the ultrametric inequality, $s_E(A_m)$ is bounded below independently of $m$.
+The assertion follows from \eqref{eq:partial-trace}.
+\end{proof}
+
+
+We now prove the following theorem on the dimensions of simple $H$-modules.
+\begin{theorem}\label{thm:kaplansky-six}
+Let $H$ be a finite-dimensional semisimple Hopf algebra over an algebraically closed field $\Bbbk$ of characteristic zero.
+For every simple left $H$-module $V$, we have
+\[\dim_{\Bbbk} V \mid \dim_{\Bbbk} H.\]
+\end{theorem}
+\begin{proof}
+We first consider $V = F(\widetilde V)$ for a word $\widetilde V$ in $\mathcal{K}$.
+Here $V$ need not be simple.
+Put $U := V^*V$, $P := V\boxtimes \mathbf{1}$, $Q := \mathbf{1}\boxtimes V$ and $R := \ptr_B L_U \colon X_U \to \mathbf{1}$.
+Since $U$ is again the image of a word, we have $s_E(R)\geq 0$ by Lemma~\ref{lem:diagonal-bounded}.
+Using $X_U = P^*PQQ^*$, we define the following morphism:
+\[T \colon PQ\overset{\coev_P\otimes \id_{PQ} \otimes \widetilde{\coev}_Q}{\longrightarrow} P X_U Q\overset{\id_P \otimes R\otimes \id_Q}{\longrightarrow} PQ.\]
+Since both coevaluations are structural maps, we have $s_E(T)\geq 0$.
+
+Let $(v_b)_b$ be a basis of $V$ and $(v_b^*)_b$ its dual basis.
+For $f,g \in \End_C(V)$, consider the morphisms
+\begin{align*}
+\xi_f &\colon U \to \mathbf{1} ;\; \eta\otimes v \mapsto \eta(f(v)), \\
+  u_g &\colon \mathbf{1} \to U ;\; 1 \mapsto \sum_b v_b^*\otimes g(v_b).
+\end{align*}
+The targets of the two coevaluations are $PP^*$ and $Q^*Q$, respectively.
+In both cases, the ordinary tensor order in the nontrivial factor is $VV^*$.
+Thus, taking the trace against $f\boxtimes g$ gives the inputs $\xi_f^* = \sum_a v_a^*\otimes f(v_a)$ and $u_g$ of $R$.
+It follows that
+\[\Tr_{PQ}\big((f \boxtimes g)\circ T\big) = R(\xi_f^*\boxtimes u_g) = N\Tr_V(f\circ g).\]
+By evaluating against $\beta$ and using representability, we have $L_U\circ ((\xi_f^*\boxtimes u_g)\otimes \id_B) = \xi_f(u_g)\id_B$.
+The last equality follows since $d_B=N$.
+The trace pairing on $\End_E(PQ) = \End_C(V)^{\otimes 2}$ is the product of the nondegenerate trace pairings.
+Hence, for any trace-dual bases $f_j,g_j$ of $\End_C(V)$, we have $T = N\sum_j f_j\boxtimes g_j$.
+
+We write $V=\bigoplus_J J\otimes M_J$, where $J$ is simple and $M_J$ is its multiplicity space.
+On the $J$-block, the trace-dual of the matrix unit $E_{ab}$ of $\End(M_J)$ is $E_{ba}/d_J$, where $d_J = \dim J$.
+Thus, the action of $T$ on the multiplicity space of $J\boxtimes J$ in $PQ$ is given by
+\[\frac{N}{d_J}\sum_{a,b} E_{ab} \otimes E_{ba} = \frac{N}{d_J}\operatorname{flip}_{M_J,M_J}.\]
+In particular, if $M_J\neq 0$, then $N/d_J$ is an eigenvalue of $T$.
+
+We show that every eigenvalue of $T$ has nonnegative valuation.
+Since $s_E(T^m) \geq 0$ for all $m$, the entries of the matrices of $T^m$ with respect to a fixed basis are bounded.
+Applying these powers to an eigenvector, we obtain the assertion.
+Since $F$ is dominant, for each simple object $J$ we can take $V$ such that $M_J\neq 0$.
+Thus, $\nu d_J \leq \nu N$ for every prime number $p$, and hence $d_J\mid N$.
+Therefore, the assertion holds over the original field by Lemma~\ref{lem:reduce-field}.
+The proof is done.
+\end{proof}
+
+
+
+
+
+\begin{thebibliography}{99}
+
+\bibitem{carqueville-rt}
+N.~Carqueville, V.~Mulevi\v{c}ius, I.~Runkel, G.~Schaumann and D.~Scherl,
+\textit{Reshetikhin--Turaev TQFTs close under generalised orbifolds},
+Commun. Math. Phys. \textbf{405} (2024), no.~10, article~242.
+\href{https://doi.org/10.1007/s00220-024-05068-6}{doi:10.1007/s00220-024-05068-6}.
+\href{https://arxiv.org/abs/2109.04754}{arXiv:2109.04754}.
+
+\bibitem{coulembier-exact}
+K.~Coulembier, M.~Stroi\'nski and T.~Zorman,
+\textit{Simple algebras and exact module categories},
+\href{https://arxiv.org/abs/2501.06629v2}{arXiv:2501.06629v2}.
+
+\bibitem{dmno-witt}
+A.~Davydov, M.~M\"uger, D.~Nikshych and V.~Ostrik,
+\textit{The Witt group of non-degenerate braided fusion categories},
+J. Reine Angew. Math. \textbf{677} (2013), 135--177.
+\href{https://doi.org/10.1515/crelle.2012.014}{doi:10.1515/crelle.2012.014}.
+\href{https://arxiv.org/abs/1009.2117v2}{arXiv:1009.2117v2}.
+
+\bibitem{esnault-groechenig}
+H.~Esnault and M.~Groechenig,
+\textit{Cohomologically rigid local systems and integrality},
+Selecta Math. (N.S.) \textbf{24} (2018), no.~5, 4279--4292.
+\href{https://doi.org/10.1007/s00029-018-0409-z}{doi:10.1007/s00029-018-0409-z}.
+\href{https://arxiv.org/abs/1711.06436v3}{arXiv:1711.06436v3}.
+
+\bibitem{etingof-vafa}
+P.~Etingof,
+\textit{On Vafa's theorem for tensor categories},
+Math. Res. Lett. \textbf{9} (2002), no.~5, 651--657.
+\href{https://doi.org/10.4310/MRL.2002.v9.n5.a8}{doi:10.4310/MRL.2002.v9.n5.a8}.
+\href{https://arxiv.org/abs/math/0207007}{arXiv:math/0207007}.
+
+\bibitem{etingof-gelaki-lifting}
+P.~Etingof and S.~Gelaki,
+\textit{On finite-dimensional semisimple and cosemisimple Hopf algebras in positive characteristic},
+Int. Math. Res. Not. \textbf{1998}, no.~16, 851--864.
+\href{https://doi.org/10.1155/S107379289800052X}{doi:10.1155/S107379289800052X}.
+\href{https://arxiv.org/abs/math/9805106v4}{arXiv:math/9805106v4}.
+
+
+\bibitem{eno-fusion}
+P.~Etingof, D.~Nikshych and V.~Ostrik,
+\textit{On fusion categories},
+Ann. of Math. (2) \textbf{162} (2005), no.~2, 581--642.
+\href{https://doi.org/10.4007/annals.2005.162.581}{doi:10.4007/annals.2005.162.581}.
+\href{https://arxiv.org/abs/math/0203060v11}{arXiv:math/0203060v11}.
+
+\bibitem{eno-wgt}
+P.~Etingof, D.~Nikshych and V.~Ostrik,
+\textit{Weakly group-theoretical and solvable fusion categories},
+Adv. Math. \textbf{226} (2011), no.~1, 176--205.
+\href{https://doi.org/10.1016/j.aim.2010.06.009}{doi:10.1016/j.aim.2010.06.009}.
+\href{https://arxiv.org/abs/0809.3031v2}{arXiv:0809.3031v2}.
+
+
+\bibitem{franjou-kallen}
+V.~Franjou and W.~van der Kallen,
+\textit{Power reductivity over an arbitrary base},
+Doc. Math., Extra Volume Suslin (2010), 171--195.
+\href{https://doi.org/10.4171/DMS/5/5}{doi:10.4171/DMS/5/5}.
+\href{https://arxiv.org/abs/0806.0787v2}{arXiv:0806.0787v2}.
+
+
+\bibitem{godfard-rigidity}
+P.~Godfard,
+\textit{Rigidity of $\mathrm{SU}(2)$ and $\mathrm{SO}(3)$ quantum representations of mapping class groups at prime levels},
+\href{https://arxiv.org/abs/2511.19795v1}{arXiv:2511.19795v1}.
+
+\bibitem{godfard-semisimplicity}
+P.~Godfard,
+\textit{Semisimplicity of conformal blocks},
+J. Reine Angew. Math., published online 20 October 2026.
+\href{https://doi.org/10.1515/crelle-2026-0095}{doi:10.1515/crelle-2026-0095}.
+\href{https://arxiv.org/abs/2507.06318v2}{arXiv:2507.06318v2}.
+
+
+\bibitem{hansen}
+S.~K.~Hansen,
+\textit{Reshetikhin--Turaev invariants of Seifert $3$-manifolds and a rational surgery formula},
+Algebr. Geom. Topol. \textbf{1} (2001), no.~2, 627--686.
+\href{https://doi.org/10.2140/agt.2001.1.627}{doi:10.2140/agt.2001.1.627}.
+\href{https://arxiv.org/abs/math/0111057}{arXiv:math/0111057}.
+
+
+
+\bibitem{kaplansky-bialgebras}
+I.~Kaplansky,
+\textit{Bialgebras},
+Lecture Notes in Mathematics,
+Department of Mathematics, University of Chicago, Chicago, IL, 1975.
+
+
+\bibitem{kassel-turaev}
+C.~Kassel and V.~Turaev,
+\textit{Braid groups},
+Graduate Texts in Mathematics, vol.~247, Springer, New York, 2008.
+\href{https://doi.org/10.1007/978-0-387-68548-9}{doi:10.1007/978-0-387-68548-9}.
+
+
+\bibitem{lr-semisimple}
+R.~G.~Larson and D.~E.~Radford,
+\textit{Semisimple cosemisimple Hopf algebras},
+Amer. J. Math. \textbf{110} (1988), no.~1, 187--195.
+\href{https://doi.org/10.2307/2374545}{doi:10.2307/2374545}.
+
+\bibitem{lr-cosemisimple}
+R.~G.~Larson and D.~E.~Radford,
+\textit{Finite-dimensional cosemisimple Hopf algebras in characteristic $0$ are semisimple},
+J. Algebra \textbf{117} (1988), no.~2, 267--289.
+\href{https://doi.org/10.1016/0021-8693(88)90107-X}{doi:10.1016/0021-8693(88)90107-X}.
+
+
+\bibitem{meir-git}
+E.~Meir,
+\textit{Semisimple Hopf algebras via geometric invariant theory},
+Adv. Math. \textbf{311} (2017), 61--90.
+\href{https://doi.org/10.1016/j.aim.2017.02.020}{doi:10.1016/j.aim.2017.02.020}.
+\href{https://arxiv.org/abs/1506.00314v2}{arXiv:1506.00314v2}.
+
+
+
+\bibitem{turaev-quantum}
+V.~G.~Turaev,
+\textit{Quantum invariants of knots and 3-manifolds},
+De Gruyter Studies in Mathematics, vol.~18, 3rd revised ed., De Gruyter, 2016.
+\href{https://doi.org/10.1515/9783110435221}{doi:10.1515/9783110435221}.
+
+
+\bibitem{turaev-virelizier}
+V.~Turaev and A.~Virelizier,
+\textit{On two approaches to 3-dimensional TQFTs},
+\href{https://arxiv.org/abs/1006.3501v5}{arXiv:1006.3501v5}.
+
+
+
+
+
+
+\end{thebibliography}
+
+\end{document}
